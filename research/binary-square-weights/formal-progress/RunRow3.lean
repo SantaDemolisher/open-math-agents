@@ -1,0 +1,30 @@
+import RunCarry
+namespace TwoRuns
+open OMA.S_oeis_a261593
+theorem row3 {a b g : ℕ} (ha : 0<a) (hb : 0<b) (hg : 0<g)
+    (h : a=2 ∧ b=1 ∧ g=1) : s2 (number a b g ^2)+(g)=(a+a+b+1) := by
+  rcases h with ⟨h0,h1,h2⟩
+  let xs : List (ℕ×ℤ) := [((a+1),(-1)),((a+a),1),((a+g+1),1),((a+b+g+1),(-1)),((a+a+g+1),(-1)),((a+a+g+g),1),((a+a+b+g+1),1),((a+a+b+g+g+1),(-1)),((a+a+b+b+g+g),1)]
+  have cert : Good 1 (gaps 0 xs) (1+(((a+a)-(a+1))+(0+(1+(((a+a+g+1)-(a+b+g+1))+(0+(((a+a+b+g+1)-(a+a+g+g))+(0+(((a+a+b+b+g+g)-(a+a+b+g+g+1))+0))))))))) := by
+    change Good 1 [(((a+1)-0),(-1)),(((a+a)-(a+1)),1),(((a+g+1)-(a+a)),1),(((a+b+g+1)-(a+g+1)),(-1)),(((a+a+g+1)-(a+b+g+1)),(-1)),(((a+a+g+g)-(a+a+g+1)),1),(((a+a+b+g+1)-(a+a+g+g)),1),(((a+a+b+g+g+1)-(a+a+b+g+1)),(-1)),(((a+a+b+b+g+g)-(a+a+b+g+g+1)),1)] _
+    apply one (by omega)
+    apply minus_one
+    apply zero
+    apply one (by omega)
+    apply minus_one
+    apply zero_gap (by omega)
+    apply minus_one
+    apply zero
+    apply minus_one
+    exact last_zero
+  have sorted : ordered 0 xs := by
+    simp only [xs,ordered]
+    exact ⟨by omega, by omega, by omega, by omega, by omega, by omega, by omega, by omega, by omega, trivial⟩
+  have expand : ((number a b g ^2 : ℕ):ℤ)=1+absolute xs := by
+    push_cast
+    rw [number_cast]
+    simp only [xs,absolute,pow_add,pow_one]
+    ring
+  have hW := recover cert sorted expand
+  omega
+end TwoRuns

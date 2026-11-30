@@ -1,0 +1,4 @@
+ThreeRunSeparation.lean:33:4: warning: Unused tactic linter: `change θ < 2 ^ (p + p + g)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'FourteenRuns.no_wide_three_runs' depends on axioms: [propext, Classical.choice, Quot.sound]

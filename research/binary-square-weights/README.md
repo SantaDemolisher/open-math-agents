@@ -59,6 +59,8 @@ The seven-support exclusion for the weight-14 conjecture is now fully formal: fo
 
 For every weight k, the odd equal-weight squares with exactly three runs of binary ones have binary length below 6k. At k=15 there are exactly 235, despite the infinite unrestricted family. [Proof over all weights and enumeration through k=45](bounds/three-general/README.md)
 
+Lean now proves the four-coefficient exclusion end to end, including the mixed endpoint cases. The two-run classification and largest member are also formalized. [Formal proofs and replay instructions](formal-progress/README.md)
+
 ## Reproduction
 
 Run `python3 verify.py` with assertions enabled, Python 3.10 or newer, SymPy, and clang++ with C++17 and 128-bit integers. The script regenerates the finite cases, compiles the search programs in temporary storage, and checks the results. No network connection is needed once the dependencies are installed. The [replay transcript](replay.txt) records the result of the local run.
