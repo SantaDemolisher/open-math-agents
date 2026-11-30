@@ -1,0 +1,3 @@
+All placements have >=9 distances, by considering columns (0, 1, 4, 9, 15, 7, 13)
+Prefixes with <=8 distances, by depth: [1, 16, 240, 3360, 43680, 13468, 176, 0]
+Squared distances in the matching construction: [17, 34, 68, 85, 136, 153, 170, 221, 306]
