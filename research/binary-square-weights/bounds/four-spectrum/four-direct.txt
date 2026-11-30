@@ -1,0 +1,24 @@
+weight 4
+23134 parameter tuples checked
+weight 5
+129058 parameter tuples checked
+weight 6
+429142 parameter tuples checked
+weight 7
+1108574 parameter tuples checked
+weight 8
+2355008 parameter tuples checked
+weight 9
+4700348 parameter tuples checked
+weight 10
+8465556 parameter tuples checked
+weight 11
+14281572 parameter tuples checked
+weight 13
+35923534 parameter tuples checked
+weight 14
+53215930 parameter tuples checked
+weight 15
+77592274 parameter tuples checked
+weight 17
+150939224 parameter tuples checked

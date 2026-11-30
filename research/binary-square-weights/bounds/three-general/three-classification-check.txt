@@ -1,0 +1,1 @@
+1518 cells checked against the unrestricted maximum inequality; counts agree at every k from 3 through 45.

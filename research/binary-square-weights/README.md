@@ -61,6 +61,8 @@ For every weight k, the odd equal-weight squares with exactly three runs of bina
 
 Lean now proves the four-coefficient exclusion end to end, including the mixed endpoint cases. The two-run classification and largest member are also formalized. [Formal proofs and replay instructions](formal-progress/README.md)
 
+For exactly three runs and every k≥6, the greatest solution has 3k−7 binary digits and an explicit formula. For exactly four runs, infinitely many solutions exist precisely at k=12, k=16 and k≥18. Five runs are necessary and sufficient for infinitude at weights 13 and 17. [Three-run maximum and full classification](bounds/three-general/README.md) · [Four-run infinitude spectrum](bounds/four-spectrum/README.md)
+
 ## Reproduction
 
 Run `python3 verify.py` with assertions enabled, Python 3.10 or newer, SymPy, and clang++ with C++17 and 128-bit integers. The script regenerates the finite cases, compiles the search programs in temporary storage, and checks the results. No network connection is needed once the dependencies are installed. The [replay transcript](replay.txt) records the result of the local run.

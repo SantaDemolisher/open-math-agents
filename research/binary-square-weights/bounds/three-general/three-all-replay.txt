@@ -1,0 +1,1 @@
+41189 nodes; 2041 terminal cells; 1518 equality regions.

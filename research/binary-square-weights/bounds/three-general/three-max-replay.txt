@@ -1,0 +1,1 @@
+1073 nodes; 0 terminal cells; no larger equal-weight square.
