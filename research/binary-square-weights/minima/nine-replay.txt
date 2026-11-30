@@ -1,0 +1,1 @@
+9 occupied coefficients: minimum 23, 135 shapes, 23855 exception patterns, 2341 valuation profiles; all excluded.

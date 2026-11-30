@@ -12,6 +12,7 @@ For a polynomial over the nonnegative integers, let W be the sum of the numbers 
 | 6 | 14 | 0,1,2,3,4,5 | 1,1,2,2,2,2 |
 | 7 | 17 | 0,1,2,3,4,5,6 | 1,1,2,2,4,2,4 |
 | 8 | 20 | 0,1,2,3,4,5,8,9 | 1,1,2,2,2,2,2,2 |
+| 9 | 23 | 0,1,2,3,4,5,6,7,8 | 16,16,8,8,8,4,2,2,1 |
 
 For m≤3 the lower bound is 2m−1 by counting occupied square coefficients, and the displayed lists attain it. The minimum at m=7 has two independent certificates in the [seven-position proof](../five-seven/SevenSharp17.txt). The verifier here handles m=4,5,6,8.
 
@@ -22,3 +23,6 @@ For input odd parts oᵢ and valuations tᵢ, the raw term indexed by i≤j has 
 On each surviving valuation region the verifier partitions further by the differences from a minimal term in each slot, truncating these differences at three. Sampling one integer point identifies a profile; removing the entire set defined by its equalities and lower bounds leaves precisely the uncovered region. There are finitely many truncated profiles, and the iteration terminates only when the region is empty. In a pure slot with a single term, both participating odd parts equal one. All remaining odd parts have four possible odd residues modulo eight. For a fixed choice, form L from the least positive odd representatives and the truncated shifts. The actual normalized sum is congruent to L modulo eight and at least L. Its weight is at least w(L mod 8)+[L≥8]. All residue choices either violate purity or exceed the total budget, counting each exceptional slot as having at least two bits.
 
 Run `python3 -B verify_minima.py` with Python 3.10+ and libisl. If necessary set ISL_LIBRARY to the path of the local shared library. It regenerates the regions and checks the lower bounds; it verifies each indicated upper bound by exact multiplication as well. At m=8 it checks 52 shapes, 3,804 exception patterns and 209 surviving valuation profiles. The code contains no input height bound and the result is a computer-assisted proof.
+
+
+For nine occupied coefficients the target to exclude is 22. The same proof uses modulus 16 and one refinement. If a unique term of lowest valuation has both odd parts forced to one, it contributes a single isolated low bit. Remove that term, credit its bit, and renormalize the remaining terms by their new minimum valuation. Repeating this rule cannot change the coefficient weight. For each such removal the program records inequalities requiring all other valuations to be strictly greater. These inequalities and the truncated differences on the remaining terms describe a region on which the same certificate applies. A designated exceptional slot still costs at least two in total. Run `python3 -B verify_nine.py` with libisl and a C++17 compiler. It regenerates 135 shapes, 23,855 exception sets and 2,341 valuation profiles. Every profile fails, and the displayed example has square weight 23 by direct multiplication.
