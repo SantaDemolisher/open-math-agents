@@ -1,0 +1,32 @@
+Two occupied coefficients passed.
+heavy.py {"both_low": 69}
+fixed.py {"direct": 511, "two_blocks": 513}
+binom.py {"binomial": {"fixed_other": 219, "opposite_fixed_product": 260, "two_binom": 401}, "three": {"bounded_binom_product": 23, "bounded_middle": 145, "power_middle": 27, "two_sparse_products": 33}}
+check_three.py passed.
+check_ap.py passed.
+check_one.py passed.
+assignments=632363 survivors=0
+assignments=247054314 survivors=89
+assignments=741 survivors=87
+assignments=4308717 survivors=56
+(0, 1, 2, 4, 5) unknown 0 known 0
+(0, 1, 2, 3, 6) unknown 0 known 0
+(0, 1, 2, 4, 6) unknown 0 known 0
+(0, 2, 3, 4, 6) unknown 0 known 0
+(0, 1, 2, 3, 5) unknown 224 known 0
+(0, 1, 2, 3, 4) unknown 12389 known 247
+finite 12213 unbounded 109 pruned 314 max product width 96 max single list (6906900, [[2, 2, 3, 5, 6], [1, 1, 10, 1, 1], [1, 1, 0, 1, 1], [1, 1, 29, 1, 1]])
+{0: 9, 1: 31, 2: 85, 3: 31, 4: 9}
+five9-survive.txt Counter({'rank3': 89})
+five9-extra-survive.txt Counter({'rank3': 87})
+{'(0, 1, 2, 3, 5, 6)': {'known': 1}, '(0, 1, 2, 4, 5, 6)': {}, '(0, 1, 2, 3, 4, 7)': {}, '(0, 1, 2, 3, 5, 7)': {'known': 1}, '(0, 2, 3, 4, 5, 7)': {}}
+unknown 0 known 29
+unknown 2426 known 533
+Counter({'inconsistent': 322, 'checked': 10})
+5 [(0, 1, 2, 3, 4), (0, 1, 2, 3, 5), (0, 2, 3, 4, 5)]
+6 [(0, 1, 2, 3, 4, 5), (0, 1, 2, 3, 4, 6), (0, 2, 3, 4, 5, 6)]
+7 [(0, 1, 2, 3, 4, 5, 6), (0, 1, 2, 3, 4, 5, 7), (0, 2, 3, 4, 5, 6, 7)]
+{"patterns": 158, "maximum_slope_cutoff": 24, "single255_unbounded_side_excluded": 6, "checked": 3526, "laws": 116}
+Verified all computational branches for support sizes five, six and seven.
+
+All finite exclusion checks passed.

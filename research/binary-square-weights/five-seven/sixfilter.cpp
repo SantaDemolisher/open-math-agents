@@ -1,0 +1,50 @@
+#include <cstdio>
+#include <vector>
+#include <map>
+#include <algorithm>
+#include <cstdint>
+using namespace std;using U=uint64_t;
+int exs[3],budget[11],weight_[6],order_[6],bound_[6];U a[6],checked,kept;
+using Pair=pair<int,int>;vector<Pair> slots[11];vector<int> ready[6];map<pair<int,int>,vector<U>> memo;
+bool powtwo(U x){return x && !(x&(x-1));}
+U odd(U x){return x>>__builtin_ctzll(x);}
+int pop(U x){return __builtin_popcountll(x);}
+void make(vector<U>&out,U x,int j,int h,int r){if(!r){out.push_back(x);return;}for(;j<=h-r;j++)make(out,x+(U(1)<<j),j+1,h,r-1);}
+bool good(int d){U t[4];int n=0;for(auto[i,j]:slots[d])t[n++]=a[i]*a[j];
+ if(n==1)return pop(t[0])==budget[d];
+ if(n==2){
+  if(budget[d]==1)return powtwo(t[0]+t[1]);
+  for(int k=0;k<2;k++){U x=t[k],y=t[k^1];if(pop(x)+pop(y)==budget[d])return true;
+   for(int j=0;j<64-__builtin_clzll(x);j++)if(pop(x&((U(1)<<j)-1))+pop((x>>j)+y)==budget[d])return true;}
+  return false;
+ }
+ if(budget[d]==1)return powtwo(odd(t[0]+t[1])+t[2])||powtwo(odd(t[0]+t[2])+t[1])||powtwo(odd(t[1]+t[2])+t[0]);
+ return true;
+}
+void dfs(int k){
+ if(k==6){kept++;for(auto x:exs)printf("%d ",x);for(auto x:a)printf("%llu ",(unsigned long long)x);puts("");return;}
+ int i=order_[k];U store=a[i];
+ auto test=[&](U x){a[i]=x;checked++;for(int d:ready[k])if(!good(d))return;dfs(k+1);};
+ if(store)test(store);else for(U x:memo[{weight_[i],bound_[i]}])test(x);
+ a[i]=store;
+}
+int main(){
+ for(int i=0;i<6;i++)for(int j=i;j<6;j++)slots[i+j].push_back({i,j});
+ while(scanf("%d%d%d",&exs[0],&exs[1],&exs[2])==3){
+  fill(budget,budget+11,1);for(int x:exs)budget[x]++;
+  for(auto&x:weight_)scanf("%d",&x);for(auto&x:a)scanf("%llu",&x);
+  for(int i=0;i<6;i++){
+   int limit=100;for(int d=0;d<11;d++)if(budget[d]==1){
+   int cnt=0;bool has=false;for(auto[u,v]:slots[d]){cnt+=a[u]&&a[v]?pop(a[u]*a[v]):weight_[u]*weight_[v];has|=(i==u||i==v);}
+   if(has)limit=min(limit,cnt);}
+   bound_[i]=limit;
+   if(!a[i]&& !memo.count({weight_[i],limit}))make(memo[{weight_[i],limit}],1,1,limit,weight_[i]-1);
+   order_[i]=i;ready[i].clear();
+  }
+  sort(order_,order_+6,[&](int i,int j){auto num=[&](int z){return a[z]?size_t(1):memo[{weight_[z],bound_[z]}].size();};return num(i)<num(j);});
+  int level[6];for(int i=0;i<6;i++)level[order_[i]]=i;
+  for(int d=0;d<11;d++){int m=0;for(auto[i,j]:slots[d])m=max({m,level[i],level[j]});ready[m].push_back(d);}
+  dfs(0);
+ }
+ fprintf(stderr,"assignments=%llu survivors=%llu\n",(unsigned long long)checked,(unsigned long long)kept);
+}

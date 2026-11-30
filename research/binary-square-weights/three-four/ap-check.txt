@@ -1,0 +1,11 @@
+square weights 4 2 input-filter survivors 2
+square weights 3 3 input-filter survivors 12
+free binomial three-bit root, input-filter survivors 46
+3-bit/2-bit endpoint square case, product weights 2 2 tuples 21
+3-bit/2-bit endpoint square case, product weights 2 3 tuples 108
+3-bit/2-bit endpoint square case, product weights 3 2 tuples 83
+both endpoint roots three, product weights 2 2 tuples 9
+both endpoint roots three, product weights 2 3 tuples 28
+both endpoint roots three, product weights 2 4 tuples 56
+both endpoint roots three, product weights 3 3 tuples 35
+split four-bit product, integer shifts checked 196

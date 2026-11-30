@@ -1,0 +1,23 @@
+No two-block construction at binary weight 14
+
+Let w(x) be the number of ones in the binary expansion of a positive integer x. No odd positive A,B satisfy both
+
+    w(A)+w(B)=14,     w(A²)+w(AB)+w(B²)=14.
+
+These are exactly the two weights for A+2^h B and its square once h is sufficiently large. Thus any infinite family produced by a polynomial template for the weight-14 conjecture must use at least three occupied coefficients, after removing powers of two from coefficients. The argument below combines published classification theorems, elementary bounds and an exhaustive exact computation. It is separate from the Lean proof for weight 15.
+
+References
+Aloui, Jamet, Kaneko, Kopecki, Popoli and Stoll, On the binary digits of n and n², Theorem 2 and the sparse-square classifications discussed before it, https://arxiv.org/abs/2203.05451.
+Kaneko and Stoll, Products of integers with few nonzero digits, Theorems 2.1 and 2.2, https://arxiv.org/abs/2112.03077.
+
+Proof. Neither factor can equal 1, since its own square already has one bit and the other square contributes positively. The entire case in which either factor has two bits is proved in BinomialExclusion.txt. Assume henceforth that both factors have at least three bits. Write p=w(AB). Since AB is odd and greater than 1, p≥2.
+
+When p=2, write AB=1+2^t. Theorem 2.1 gives AB<2^(2w(A)w(B)−4)≤2^94, hence t≤93. The verifier factors all 92 possible integers for t from 2 to 93 and tests every nontrivial divisor pair. Each prime factor has a recursively verified Lucas certificate. Their products are verified by exact multiplication. None of the 2,085 tested divisor pairs is a witness.
+
+When p=3, Theorem 2.2 gives AB<2^(4w(A)w(B)−13)≤2^183. One of A²,B² has weight at most five because their weights sum to eleven. For such a factor with three input bits, enumerate every odd 1+2^i+2^j with 1≤i<j≤182. For a factor with four or more input bits, the classifications cited above give an explicit finite list (the variable binomial family has two input bits). For every candidate factor, the checker finds every product of the form 1+2^r+2^s divisible by that factor, with 1≤r<s≤182. It tests 34,364 quotient pairs with exact arithmetic and finds no witness.
+
+When p≥4 the two square weights sum to at most ten. If both square weights are at most five, neither input weight can be three or four: the other would have weight eleven or ten, whose square must have at least six ones by the published classifications. Both factors are therefore in the finite lists for low square weights at bounded input weight. In particular, the infinite weight-three input families with five-bit squares are unnecessary here. The program checks the Cartesian product of the lists, allowing harmless extra pairs.
+
+Otherwise choose B with w(B²)≥6. Then w(A²)≤4, so the non-binomial factor A belongs to {7,23,13,15,47,111}. For each such A put w=14−w(A), and N=14−w(A²)−6. The product C=AB has at most N bits, with N=4 or 5. Split the binary expansion into indecomposable dividend blocks at zero long-division remainders, as in the binomial proof. Put L=bitlength(A). A nonzero remainder remains nonzero through zero digits, because A is odd. Every L consecutive zero digits in a gap emit at least one quotient bit: starting at remainder r>0, floor(r·2^L/A)≥1. If a gap emits v ones, its length is at most L(v+1)−1. A normalized indecomposable block with m ones therefore has largest exponent at most L(w+m−1). The code enumerates every such divisible block of quotient weight at most w. There are at most two blocks since each contains at least two ones. Recombining two blocks only needs shifts through the point at which the three square terms become disjoint; the argument is in BinomialExclusion.txt. None of these six fixed-factor searches yields a witness.
+
+Verification. Place certify_pairs.py, certify_binomial.py and fermat-factors.json together and run python3 certify_pairs.py. Only the Python standard library is needed. The expected counts are in pairs-certificate.json. The two-bit factor search independently tests 124,331 candidate specializations. The remaining support sizes are treated in the companion directories.

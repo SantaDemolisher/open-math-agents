@@ -1,0 +1,54 @@
+# Odd integers with equal binary weights at 14 and 15
+
+This research note addresses Conjecture 1 of Aloui, Jamet, Kaneko, Kopecki, Popoli and Stoll. Write w(n) for the number of ones in the binary expansion of n, and let S(k) consist of the odd positive integers n for which w(n)=w(n²)=k. The authors proved finiteness for k=9,10,11 and conjectured finiteness for k=14,15. [Research article](https://arxiv.org/abs/2203.05451) · [Published version](https://doi.org/10.1016/j.tcs.2022.10.018)
+
+**At weight 15, S(15) is infinite.** An explicit one-parameter family works for every h≥59. Lean checks this assertion, including infinitude.
+
+**At weight 14, our computer-assisted argument gives finiteness of S(14).** Lean checks the equivalence between infinitude and the existence of a polynomial with one of six possible support sizes. The accompanying arguments and integer computations exclude each size. The exclusions use published sparse-square and sparse-product theorems. Their full deduction is available here for independent review. The archive does not yet contain an end-to-end Lean proof of finiteness.
+
+## An explicit infinite family for 15
+
+Set A=524289 and B=275414254593. For every h≥59 let n=A+2ʰB. The binary expansions of A and B contain two and thirteen ones, respectively. The occupied positions of the three square blocks, indexed from zero before shifting, are
+
+| Block | Positions |
+| --- | --- |
+| A² | 0, 20, 38 |
+| 2AB | 1, 11, 31, 49, 58 |
+| B² | 0, 11, 38, 39, 40, 68, 76 |
+
+In n² these blocks start at positions 0, h and 2h. Their positions are disjoint, so the square has 3+5+7=15 ones. Every n is odd and the family grows strictly with h.
+
+There is a two-parameter extension. For any t≥3 put U=2ᵗ, V=2^(2t−1), a=1+V and b=1+U+(U−1)V+V². As h varies over all sufficiently large integers, a+2ʰb runs through infinitely many odd integers of weight t+5 with square of weight 15. Indeed U²=2V gives ab=V³+1+U(V+1)² and b²=V⁴+7V²+1+2U(V³+1). The weights of a², ab and b² are always 3, 5 and 7. The equal-weight example uses t=10. Both results are in [the Lean source](BinarySquareWeights.lean).
+
+## Why six exclusions suffice for 14
+
+For a polynomial P with nonnegative integer coefficients set W(P)=Σᵢ w([Xⁱ]P). The following criterion holds for every positive k. The set S(k) is infinite precisely when there exists a nonconstant P with odd constant term such that W(P)=W(P²)=k.
+
+For the backward implication, evaluate P at 2ʰ. Once h exceeds the bit lengths of every coefficient of P and P², each coefficient occupies its own interval. This gives the desired weights for infinitely many different values.
+
+For the forward implication, write each n in an infinite set of solutions as a sum of k powers of two, with strictly increasing exponents e₀=0<⋯<eₖ₋₁. Its square starts with k(k+1)/2 labeled powers. A diagonal pair has exponent 2eᵢ and an off-diagonal pair has exponent eᵢ+eⱼ+1. Each carry merges two equal exponents and increases that exponent by one. There are finitely many possible forests of labeled merges and finitely many orders of the final k roots. Infinitely many solutions have the same forest and the same final ordering.
+
+Record all consecutive input exponent gaps, and the gaps between successive final root exponents. Dickson's lemma gives two different solutions for which the second vector is at least the first in every coordinate. Let xᵢ be the first input exponents and vᵢ their respective increases. Then v₀=0 and the vᵢ are nonnegative, nondecreasing and not all zero. At every merge, the two affine exponent expressions are equal in both solutions. Their increases agree. For P(X)=Σᵢ2^(xᵢ)X^(vᵢ), the same merge therefore combines terms of the same degree in P², with their scalar powers of two equal. The input terms grouped at one degree have distinct xᵢ. The output terms grouped at one degree have distinct initial root exponents. Thus W(P)=W(P²)=k. The Lean source includes the full proof of the criterion.
+
+If S is the support of P and m=|S|, every element of S+S occurs in P². There are at least 2m−1 such sums, obtained from S+min S and max S+S, which meet at one point. Each nonzero coefficient contributes at least one bit. For k=14 this gives m≤7. An odd constant term and positive degree give m≥2. These are the six cases in the table.
+
+| m | Exclusion and computation |
+| --- | --- |
+| 2 | A normalized binomial gives two odd factors. Sparse-product bounds, sparse-square classifications and exact division exhaust them. [Two factors](two/TwoBlocks.txt) · [Binomial factor](two/BinomialExclusion.txt) |
+| 3 | The outer products occur separately. A middle square can meet one outer-pair product at an arbitrary binary displacement. Finite generation and stability for large displacement handle the cases. [Heavy endpoints](three/ThreeHeavy.txt) · [A power-of-two endpoint](three-four/ThreePureEndpoint.md) |
+| 4 | The sumset and the budget restrict collisions. The eight-position shape and the four-term arithmetic progression are excluded by the isolated coefficient weights and compatible shifts in the mixed slots. [Four coefficients](three-four/FourSupport.md) |
+| 5 | Counting and Freiman’s integer 3k−4 theorem restrict the shapes. Odd parts and powers of two are dealt with separately, including unbounded families. [Five coefficients](five-seven/FiveSupport14.txt) |
+| 6 | The remaining shapes have few excess bits in the square. Single-bit slots give effective bounds on odd parts, and the valuation constraints close the finite cases. [Six coefficients](five-seven/SixSupport14.txt) |
+| 7 | The support is a progression or a progression with one hole. The square has at most one bit beyond one per occupied position. [Seven coefficients](five-seven/SevenSupport14.txt) |
+
+This proves finiteness without enumerating the elements of S(14). Each numerical bound in the enumerations applies to a normalized case proved exhaustive in the corresponding text. The computations use no sampling.
+
+## Reproduction
+
+Run `python3 verify.py` with assertions enabled, Python 3.10 or newer, SymPy, and clang++ with C++17 and 128-bit integers. The script regenerates the finite cases, compiles the search programs in temporary storage, and checks the results. No network connection is needed once the dependencies are installed. The [replay transcript](replay.txt) records the result of the local run.
+
+[BinarySquareWeights.lean](BinarySquareWeights.lean) imports Mathlib. It was checked with Lean 4.33.1 and the Mathlib revision pinned by the Left to Solve project. Use `lake env lean BinarySquareWeights.lean` in an environment with that Mathlib version. The axiom reports cover the support-size reduction, conditional assembly of the six exclusions, the explicit weight-15 family and the general construction.
+
+The sparse-product bounds used for two- and three-bit products are Theorems 2.1 and 2.2 of Kaneko and Stoll. The low-weight square classifications are used only within the input-weight ranges established by Aloui and coauthors. [Products of integers with few nonzero digits](https://arxiv.org/abs/2112.03077) · [On the binary digits of n and n²](https://arxiv.org/abs/2203.05451)
+
+Prepared with Codex for review through Left to Solve. Project review and independent mathematical priority remain open.

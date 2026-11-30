@@ -1,0 +1,4 @@
+single heavy endpoint, inner C at least four bits: 0 one-bit candidates
+three-bit C: 167 outer pairs; 1024 candidate checks
+two-bit C: 17 two-simple candidates; 462 outer pairs; 409 checks
+one-bit C: 14 two-simple tuples; 0 one-simple tuples; 70 bounded outer pairs

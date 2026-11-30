@@ -1,0 +1,1 @@
+{'one mixed bit': 112, 'published five-bit square exceptions': 0, 'three-bit times ten-bit, two-bit product': 1, 'two-bit times eleven-bit, products of at most three bits': 31}

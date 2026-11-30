@@ -1,0 +1,5 @@
+'WeightFourteen.exactly_six_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightFourteen.finite_of_exclusions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A261593Weight.weight_fifteen_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A261593Weight.fifteen_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A261593Weight.square_fifteen' depends on axioms: [propext, Classical.choice, Quot.sound]
