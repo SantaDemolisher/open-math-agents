@@ -63,3 +63,5 @@ All other cases above already have area below 279. In particular the h-subfamily
 [Integer near-determinant reduction and formal sources](formal/README.md) · [Lattice parallelograms and convex subsets](LatticeParallelograms.md)
 
 The exact values of Koizumi’s Euclidean lattice maximum for N=27 through 44 are in the [finite search package](portable-koizumi/README.md). It includes extremal configurations and independent exhaustive verifiers. [Historical context](RelatedWork.md)
+
+For the Euclidean lattice model, f(N)/N is at most the continuum area supremum C for every N and converges to C, allowing C=∞. Open unit squares around lattice sites give the upper transfer, and a translated lattice in a compact avoiding set gives the reverse limit. [Constant-preserving transfer](KoizumiSharpTransfer.md)
