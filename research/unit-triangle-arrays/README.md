@@ -1,5 +1,7 @@
 # Unit-area triangles in full parallelogram arrays of connected translates
 
+For background, Mauldin's 2013 survey, Section 5, treats up to three arbitrary compact convex bodies and proves the sharp disk threshold. The full parallelogram array here permits any finite number of translates, subject to their center geometry. [Mauldin's survey](https://sites.math.unt.edu/~mauldin/papers/no153.pdf)
+
 **Theorem.** Let K be a nonempty connected subset of the real plane. Let u,v be any two vectors, let m,n≥0 be integers, and let U be the measurable union of the translates K+i u+j v for 0≤i≤m and 0≤j≤n. If area(U)>4π/(3√3), then U contains the vertices of a triangle of area exactly one. The translates may overlap. The constant is best possible over this class because one open disk of that critical area avoids unit-area triangles. The component count, lattice spacing, and shape of K are unrestricted.
 
 Write T₀=4π/(3√3), and work with signed double areas det(b−a,c−a). Assume U avoids absolute determinant two. Whenever a triple of translated copies contains one choice of vertices of absolute determinant ≤2, all vertex choices from that triple have absolute determinant <2. The image of their connected Cartesian product under absolute determinant is an interval and omits two. If this holds for every triple of copies, area(U)≤T₀. Indeed, any bounded compact subset has a compact convex hull whose maximum absolute triangle determinant is unchanged by separate affinity, and Sas's inscribed triangle inequality bounds its area by T₀. Inner regularity extends that estimate to U. [Sas, original paper (1939)](https://www.numdam.org/item/CM_1939__6__468_0/)
@@ -29,3 +31,31 @@ If m=1 or n=1, use the larger of g(mu+nv),g(mu−nv) in place of M; call it D. S
 Here D≤2, so V≤1/(2mn) and area(U)≤(n+1)/n≤2. This proves the theorem in every case.
 
 The proof only uses the connectedness of K, not convexity, closure or individual measurability. All measure bounds use its closed convex hull. The existing Lean theorem TripleTransversals.upper_of_small_triples formalizes the connected-triple step with Sas as an explicit assumption. The lattice representation and width argument here are mathematical proofs, pending formalization.
+
+## Lattice-convex sets of translate centers
+
+**Theorem.** More generally, take any planar lattice Λ of covolume δ>0, and any finite set P consisting of all points of an affine copy of Λ in some convex set. If a measurable set U is the union of K+p over p∈P for a single connected set K, then area(U)>1100 implies a triangle of area exactly one.
+
+We may translate positions so P⊂Λ. If P is collinear, all centers have a common transversal and the preceding small-triple argument gives area(U)≤T₀ under avoidance. If K is collinear its finitely many translates have measure zero. Otherwise use the same quantities V and g as above. The component is bounded, V≤T₀ by Sas and the repeated-piece bound, and g(p−q)≤2 for any p,q∈P.
+
+The parity-core and basis argument of LatticeParallelograms.md uses only lattice coordinates. It shows that P contains either a complete row of at least |P|/28 points, or a full parallelogram Q in a basis of Λ, with positive index extents m,n≥2 and cardinality ≥|P|/60. The first alternative comes from a symmetric core of size ≥|P|/4 on at most seven rows. The second uses the centered parallelogram when n≥4 in that argument. Here m,n denote the final integer index extents of Q, rather than those of the core.
+
+Let H=conv(P). Pick's area formula in lattice units gives area(H)≤δ|P| since H∩Λ=P. In the row case, if |P|≤56, subadditivity gives area(U)≤56T₀. Otherwise the long row has at least |P|/56 lattice steps. If some center has coordinate height d relative to this row (in units of the spacing between parallel lattice rows), the triangle on the row and that point has area at least δ|P|·|d|/112. Hence |d|≤112 and P occupies at most 225 rows. For each row the union of translates has area≤T₀: every triple of its translates has collinear choices, and Sas applies. To avoid any measurability assumption on separate subunions, apply this same argument to their closed convex hulls; separate affinity bounds all determinants in such a hull by two. Summing their areas gives area(U)≤225T₀<1100.
+
+In the parallelogram case, |P|≤60(m+1)(n+1)≤135mn. If δmn>2, the full-array argument for this Q gives V≤1/(mn), so area(U)≤135. If δmn≤2, Pick gives area(H)≤270. Set B=cl conv K. For any planar convex body J, any two of its chords have absolute determinant at most 4 area(J): with the first chord as base, each endpoint of the other determines a triangle of area at most area(J); subtract the two signed double areas. The mixed determinant of a P-center chord and a K-chord is bounded by two. Bilinear expansion therefore bounds every pair of U-chords by
+
+    4 area(H)+4+4 area(B) ≤ 1084+4T₀ < 1100.
+
+Finally, the area of any bounded planar set is at most the maximal absolute determinant D of two chords in its compact closure. If D>0 choose two maximizing chords as a coordinate basis; by the Cramer determinant formulas all differences have both coordinate magnitudes ≤1, so the set fits in a coordinate unit rectangle of physical area D. If D=0 the set is collinear. This completes the proof. The value 1100 is an explicit upper bound, with no claim of optimality.
+
+If P is a union of h lattice-convex subfamilies (the lattice may change from one to the next), the same proof gives area(U)≤1100h under avoidance. The proof of the 1100 bound in fact bounds outer area when a subunion might fail to be measurable: its final alternatives cover it by finitely many convex bodies, or by one coordinate rectangle. Therefore subadditivity is legitimate for the full measurable union.
+
+### Improved constant 279
+
+The threshold 1100 above can be replaced by 279. In the long-row case take the extreme occupied heights on *both* sides of the long row. The two triangles on the same base have disjoint interiors and fit in H. If the row span is s and the base length in lattice steps is m, Pick gives δms/2≤area(H)≤δ|P|. For |P|>56 we have m≥|P|/56, so s≤112: there are at most 113 rows in total and area(U)≤113T₀<274.
+
+In the last parallelogram case area(H)≤270, put B=cl conv K and take chords v,w of B maximizing D=|det(v,w)|. As above, B fits in a translate of [0,v]+[0,w]. Also D≤2area(B): on the base v take one triangular apex at each extreme height of B perpendicular to v. The two triangles have disjoint interiors and their total area is half the base length times the full perpendicular width, hence at least D/2. For any convex compact L and vector v, Cavalieri's principle on lines parallel to v gives area(L+[0,v])=area(L)+sup_{x,y∈L}|det(v,x−y)|. Apply this first to H and v, then to H+[0,v] and w. The first increment is at most two by mixed chord duality and convexification. The second is at most 2+D. Consequently
+
+    area(U)≤area(H+B)≤270+4+D≤274+2T₀<279.
+
+All other cases above already have area below 279. In particular the h-subfamily version improves to 279h.
