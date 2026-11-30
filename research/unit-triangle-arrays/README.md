@@ -64,4 +64,8 @@ All other cases above already have area below 279. In particular the h-subfamily
 
 The exact values of Koizumi’s Euclidean lattice maximum for N=27 through 44 are in the [finite search package](portable-koizumi/README.md). It includes extremal configurations and independent exhaustive verifiers. [Historical context](RelatedWork.md)
 
-For the Euclidean lattice model, f(N)/N is at most the continuum area supremum C for every N and converges to C, allowing C=∞. Open unit squares around lattice sites give the upper transfer, and a translated lattice in a compact avoiding set gives the reverse limit. [Constant-preserving transfer](KoizumiSharpTransfer.md)
+For the Euclidean lattice model, f(N)/N is at most the continuum area supremum C for every N and converges to C, allowing C=∞. Open unit squares around lattice sites give the upper transfer, and the lattice cells meeting a compact avoiding set give the reverse limit. [Constant-preserving transfer](KoizumiSharpTransfer.md)
+
+Four translates of any connected measurable shape satisfy the sharp area threshold 4π/(3√3). Seven translates of a parallelogram and eight translates of a triangle also satisfy this bound. The arguments use common convex subsets and extend to unions with arbitrarily many pieces containing sufficiently large copies of the same core. [Four arbitrary translates](CommonConvexBody.md) · [Parallelogram case](CommonParallelogram.md) · [Triangle case](CommonTriangle.md)
+
+The construction of an open set of area |P|/N from a finite Euclidean N-avoiding lattice set now has a complete [Lean proof](euclidean-lean). The reverse asymptotic statement is proved in the accompanying mathematical note.
