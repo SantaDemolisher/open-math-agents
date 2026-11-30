@@ -1,0 +1,9 @@
+A261593FourteenPure3Polynomial.lean:14:84: warning: This simp argument is unused:
+  map_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [monomialList, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
+    ← Polynomial.C_mul_X_pow_eq_monomial, pow_add, pow_zero, mul_one, add_zero, map_pow, map_mul, map_ofNat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'A261593ThreeFourteen.three_support_pure_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]

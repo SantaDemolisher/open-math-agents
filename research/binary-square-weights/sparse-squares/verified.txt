@@ -6,3 +6,4 @@
 6 runs: exact set equality for each square weight 1, 2, 3, 4 and 5.
 7 runs: exact set equality for each square weight 1, 2, 3, 4 and 5.
 8 runs: exact set equality for each square weight 1, 2, 3, 4 and 5.
+9 runs: exact set equality for each square weight 1, 2, 3, 4 and 5.

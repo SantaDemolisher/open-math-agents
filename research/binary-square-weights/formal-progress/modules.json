@@ -46,6 +46,10 @@
   "RunRow14",
   "TwoRunsAll",
   "TwoRunMaximum",
+  "RunFamily0",
+  "RunFamily1",
+  "RunFamily2",
+  "FourRunFamilies",
   "A261593PolynomialWeight",
   "A261593MonomialList",
   "A261593FourBlockCore",
@@ -100,5 +104,13 @@
   "A261593FourteenThreeGap",
   "A261593FourteenLargeC",
   "A261593FourteenThreeCentral",
-  "A261593FourteenComplete"
+  "A261593FourteenComplete",
+  "A261593FourteenPure3Base",
+  "A261593FourteenPure3Middle",
+  "A261593FourteenPure3Pair",
+  "A261593FourteenPure3Binom",
+  "A261593FourteenPure3Reduction",
+  "A261593FourteenPure3Polynomial",
+  "A261593FourteenPure3NonAP",
+  "A261593FourteenPure3Shape"
 ]

@@ -1,0 +1,4 @@
+Verified 375 collision states, 44 support shapes, 2 impossible residual cases, and 4 different attaining shapes.
+Verified both sparse equality templates have one relative valuation law each.
+Verified 9 one-hole valuation families, all used coefficient expressions, and the rigid attaining template.
+Verified 6075 carry states; two attaining AP valuations, exchanged by reflection.

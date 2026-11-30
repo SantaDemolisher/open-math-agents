@@ -4,7 +4,7 @@ from functools import lru_cache
 from pathlib import Path
 import two_run_polyhedra as isl
 
-def classify(r,T):
+def classify(r,T,weight_cap=None):
     nvars=2*r-1
     names=[f'x{i}' for i in range(nvars)]
     zero=(0,)*(nvars+1)
@@ -61,11 +61,13 @@ def classify(r,T):
                 S=section(order,test)
                 if S:go(S,mask^(1<<i),i,carry//(1<<d)+s,new);isl.free(S)
             isl.free(order)
-    R=parse(' and '.join(s+'>0' for s in names))
+    domain=' and '.join(s+'>0' for s in names)
+    if weight_cap:domain+=' and '+'+'.join(names[::2])+'<='+str(weight_cap)
+    R=parse(domain)
     go(R,(1<<nterms)-2,0,1,zero);isl.free(R)
     return dict(r=r,target=T,nodes=nodes,leaves=leaves,cells=cells)
 if __name__=='__main__':
-    r,T=map(int,sys.argv[1:]);data=classify(r,T)
+    r,T=map(int,sys.argv[1:3]);cap=int(sys.argv[3]) if len(sys.argv)>3 else None;data=classify(r,T,cap)
     print(r,T,data['nodes'],data['leaves'],[len(x) for x in data['cells']],flush=True)
-    p=Path(__file__).with_name(f'low-{r}-{T}.json')
+    p=Path(__file__).with_name(f'low-{r}-{T}'+(f'-w{cap}' if cap else '')+'.json')
     p.write_text(json.dumps(data,indent=1)+'\n')
