@@ -63,6 +63,8 @@ Lean now proves the four-coefficient exclusion end to end, including the mixed e
 
 For exactly three runs and every k≥6, the greatest solution has 3k−7 binary digits and an explicit formula. For exactly four runs, infinitely many solutions exist precisely at k=12, k=16 and k≥18. Five runs are necessary and sufficient for infinitude at weights 13 and 17. [Three-run maximum and full classification](bounds/three-general/README.md) · [Four-run infinitude spectrum](bounds/four-spectrum/README.md)
 
+At weight 14 there are exactly 1,174 solutions with five binary runs. The largest has 65 digits. Including the smaller run counts gives 1,952 solutions with at most five runs. [Proof, replay and exact list](bounds/four-runs/FiveRuns.md)
+
 ## Reproduction
 
 Run `python3 verify.py` with assertions enabled, Python 3.10 or newer, SymPy, and clang++ with C++17 and 128-bit integers. The script regenerates the finite cases, compiles the search programs in temporary storage, and checks the results. No network connection is needed once the dependencies are installed. The [replay transcript](replay.txt) records the result of the local run.
