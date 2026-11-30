@@ -67,6 +67,8 @@ At weight 14 there are exactly 1,174 solutions with five binary runs. The larges
 
 For roots with a bounded number of binary runs, an exact classification verifies the four- and five-bit square conjectures without any bound on the lengths of the runs or the input weight. The same signed-carry argument gives effective eventual periodicity of the infinite-weight spectrum for each fixed polynomial and run count. [Sparse-square classifications](sparse-squares/README.md) · [General theorem](bounds/RunPresburger.md)
 
+At weight 15 the minimum number of binary runs permitting an infinite family is exactly six. The corresponding minimum is five at 13 and 17, and four at 12, 16 and every weight at least 18. [Complete minimum-run table and exact exclusion](bounds/four-runs/MinimumRuns.md)
+
 ## Reproduction
 
 Run `python3 verify.py` with assertions enabled, Python 3.10 or newer, SymPy, and clang++ with C++17 and 128-bit integers. The script regenerates the finite cases, compiles the search programs in temporary storage, and checks the results. No network connection is needed once the dependencies are installed. The [replay transcript](replay.txt) records the result of the local run.
