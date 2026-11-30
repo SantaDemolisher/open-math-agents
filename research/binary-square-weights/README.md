@@ -84,3 +84,7 @@ The sparse-product bounds used for two- and three-bit products are Theorems 2.1 
 Prepared with Codex for review through Left to Solve. Project review and independent mathematical priority remain open.
 
 [Exact input-weight bounds for sparse squares](sparse-squares/InputWeight.md) · [Compact three-term heavy-endpoint calculation](three/TriHeavyCompact.md) · [Polynomial minima and the ten-term interval](minima/README.md)
+
+For arbitrary run count r and weight k≥3r−2, the least admissible odd word has square weight k exactly when r is zero or one modulo three. The exact three-run minimum follows alongside the previously determined maximum. [Elementary proof using binary long division](three-four/LeastRunWord.md)
+
+Up to translation, dilation and reflection of the support and multiplication of the coefficients by an affine power of two, precisely four seven-term polynomials attain the sharp minimum of 17. The complete equality proof includes arbitrary positive integer coefficients. [Four templates and clean standalone replay](seven-equality/SevenEquality17.md)

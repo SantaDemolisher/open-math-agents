@@ -1,0 +1,9 @@
+Verified 87 states, 268 feasible pair-collision edges, 29 six-position rays, 32 oriented seven-position shapes.
+Independent replay verified 574 cases and 7 surviving valuation families.
+Verified 375 collision states, 44 support shapes, 2 impossible residual cases, and 4 different attaining shapes.
+Verified both sparse equality templates have one relative valuation law each.
+Verified 9 one-hole valuation families, all used coefficient expressions, and the rigid attaining template.
+Verified seven exceptional triples, four representative laws, and all AP budget expressions.
+Verified 44 fixed, 46 one-parameter and 10 two-parameter branches; 330 + 126 capped profiles exclude every nontrivial odd part.
+Verified 6075 carry states; two attaining AP valuations, exchanged by reflection.
+Exact square-weight minimum 17 and all four equality templates verified.

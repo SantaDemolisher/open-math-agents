@@ -112,5 +112,7 @@
   "A261593FourteenPure3Reduction",
   "A261593FourteenPure3Polynomial",
   "A261593FourteenPure3NonAP",
-  "A261593FourteenPure3Shape"
+  "A261593FourteenPure3Shape",
+  "A261593FourteenPure3LowTwoPair",
+  "A261593FourteenPure3SquareTail"
 ]
