@@ -53,6 +53,8 @@ For an odd integer whose binary expansion is b ones, g zeros and a ones, equalit
 
 The minimum of W(P²) over polynomials with exactly seven positive integer coefficients is 17. The consecutive coefficient list (1,1,2,2,4,2,4) attains it. The lower bound is an exact computation using the integer 3k−4 theorem, valuation constraints and odd residues modulo eight. Two implementations replay the 574 cases independently. [Sharp bound proof](five-seven/SevenSharp17.txt) · [Standard-library replay](five-seven/seven_standard.py)
 
+The exact minima of W(P²) for support sizes one through eight are 1, 3, 5, 8, 11, 14, 17 and 20. The eight-term minimum is attained at exponents 0,1,2,3,4,5,8,9 with coefficients 1,1,2,2,2,2,2,2. [Minimizers, lower bounds and executable verifier](minima/README.md)
+
 ## Reproduction
 
 Run `python3 verify.py` with assertions enabled, Python 3.10 or newer, SymPy, and clang++ with C++17 and 128-bit integers. The script regenerates the finite cases, compiles the search programs in temporary storage, and checks the results. No network connection is needed once the dependencies are installed. The [replay transcript](replay.txt) records the result of the local run.

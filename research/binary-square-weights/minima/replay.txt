@@ -1,0 +1,4 @@
+4 occupied coefficients: minimum 8, 1 shapes, 1 exception patterns, 0 valuation profiles; all excluded.
+5 occupied coefficients: minimum 11, 2 shapes, 11 exception patterns, 1 valuation profiles; all excluded.
+6 occupied coefficients: minimum 14, 7 shapes, 85 exception patterns, 2 valuation profiles; all excluded.
+8 occupied coefficients: minimum 20, 52 shapes, 3804 exception patterns, 209 valuation profiles; all excluded.
