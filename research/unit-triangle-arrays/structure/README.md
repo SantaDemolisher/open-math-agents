@@ -12,5 +12,3 @@
 The geometric proofs use the equality case of Sas's inscribed-triangle inequality and Mauldin's redistribution lemma where cited. The unrestricted measurable-set problem remains open. The block theorem is covered by KoizumiIntegerBlocks.lean. TriangleHypergraph.lean formalizes signed/unsigned column equivalence and the link-order transitivity identity. The asymptotic and continuum results in this bundle are written proofs.
 
 With Lean 4.33.1 and Mathlib commit `0df444a360eaa60ab8c11dca51a86af692955474`, run `lake env lean /absolute/path/to/KoizumiIntegerBlocks.lean` from the Mathlib project.
-
-`KoizumiRowCertificate.lean` formalizes the integer rectangle bound for a chain of rows. `KoizumiCorollaries.lean` derives the cofinal threshold and supremum statements from its imported Koizumi limit modules.

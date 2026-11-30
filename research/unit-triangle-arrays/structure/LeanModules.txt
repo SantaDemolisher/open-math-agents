@@ -1,0 +1,14 @@
+Mathlib must be on the Lean search path. Compile prerequisites in dependency order before the two entry modules KoizumiCorollaries and KoizumiRowCertificate. Included modules:
+KoizumiApexCorrection
+KoizumiCellTransfer
+KoizumiClosedGrid
+KoizumiConverse
+KoizumiCornerBounds
+KoizumiCorollaries
+KoizumiEuclideanTransfer
+KoizumiLimit
+KoizumiMaximum
+KoizumiNormalize
+KoizumiOpenSquares
+KoizumiRowCertificate
+KoizumiSampling

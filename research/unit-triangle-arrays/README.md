@@ -75,3 +75,5 @@ The written estimates also give a comparison across integer scales and a deficit
 The written proofs determine the second-order square-root term and the limiting disk for optimal small-triangle configurations. They also give a strict uniform gap for the three-body large-triangle case and eventual equality of the first three restricted lattice maxima. [Statements, proofs and block construction](structure/README.md)
 
 Two finite configuration searches classify the maximizers for scales 27 through 44 up to lattice isometry. The exact point coordinates and checking programs are available. [Finite maximizers](finite-maximizers/README.md) · [Four connected translates](structure/FourTranslateLattice.md)
+
+The accompanying Lean modules include the exact integer row bound and the cofinal threshold equivalence. [Sources and module information](structure/LeanModules.txt)
