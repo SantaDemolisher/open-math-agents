@@ -1,0 +1,1 @@
+Ten occupied coefficients: 26 <= minimum <= 27; 384 shapes, 156589 exception sets, 33726 valuation profiles.

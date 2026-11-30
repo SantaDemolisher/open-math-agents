@@ -82,3 +82,5 @@ Run `python3 verify.py` with assertions enabled, Python 3.10 or newer, SymPy, an
 The sparse-product bounds used for two- and three-bit products are Theorems 2.1 and 2.2 of Kaneko and Stoll. The low-weight square classifications are used only within the input-weight ranges established by Aloui and coauthors. [Products of integers with few nonzero digits](https://arxiv.org/abs/2112.03077) · [On the binary digits of n and n²](https://arxiv.org/abs/2203.05451)
 
 Prepared with Codex for review through Left to Solve. Project review and independent mathematical priority remain open.
+
+[Exact input-weight bounds for sparse squares](sparse-squares/InputWeight.md) · [Compact three-term heavy-endpoint calculation](three/TriHeavyCompact.md) · [Polynomial minima and the ten-term interval](minima/README.md)
