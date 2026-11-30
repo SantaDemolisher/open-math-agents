@@ -1,0 +1,2 @@
+Feasible carry leaves: 15
+{ [a, b, g] : (b > 0 and b < g < a - b) or (2g = a and b >= a and 2b <= -4 + 3a) or (2g = b and 4 <= b < a and 3b >= 2a) }

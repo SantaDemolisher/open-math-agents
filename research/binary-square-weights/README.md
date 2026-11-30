@@ -49,6 +49,10 @@ A carry forest also gives an explicit upper bound whenever a fixed pair of input
 
 Exactly 205 odd equal-weight-14 solutions have at most three maximal runs of ones in their binary expansion. The counts for one, two and three runs are 1, 23 and 181. The largest three-run solution has binary length 35. An example with more runs, 77,672,895,924,776,174,610,415,617, has binary length 87. Section 7 of Aloui et al. reports a search below 2⁸⁰ and discusses the related twisted weights (14,15). [Proof and example](bounds/ThreeRuns.txt) · [All 205 integers](bounds/three-runs.json) · [Exact enumeration](bounds/three_runs.py)
 
+For an odd integer whose binary expansion is b ones, g zeros and a ones, equality of its digit weight and square weight has a complete classification for every positive a,b,g. Three disjoint systems of linear inequalities describe all solutions, with an exact count and largest member at each weight. With four runs of total weight 14 there are 573 solutions. The greatest has 38 bits. Two separate C++ implementations agree on the full list. [Two runs at every weight](bounds/TwoRuns.md) · [Four runs, finite search and counts](bounds/four-runs/RunCountBound.md)
+
+The minimum of W(P²) over polynomials with exactly seven positive integer coefficients is 17. The consecutive coefficient list (1,1,2,2,4,2,4) attains it. The lower bound is an exact computation using the integer 3k−4 theorem, valuation constraints and odd residues modulo eight. Two implementations replay the 574 cases independently. [Sharp bound proof](five-seven/SevenSharp17.txt) · [Standard-library replay](five-seven/seven_standard.py)
+
 ## Reproduction
 
 Run `python3 verify.py` with assertions enabled, Python 3.10 or newer, SymPy, and clang++ with C++17 and 128-bit integers. The script regenerates the finite cases, compiles the search programs in temporary storage, and checks the results. No network connection is needed once the dependencies are installed. The [replay transcript](replay.txt) records the result of the local run.
