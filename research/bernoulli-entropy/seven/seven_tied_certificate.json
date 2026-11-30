@@ -1,0 +1,167 @@
+{
+  "totals": {
+    "feasible_flats": 3215649,
+    "distinct_laws": 348986,
+    "shard_law_occurrences": 581601,
+    "terminal_intervals": 36391695,
+    "max_upper": -17464264942,
+    "scale": 18014398509481984
+  },
+  "shards": [
+    {
+      "ordered_position_of_repeated_positive_weight": 1,
+      "seven_rows": {
+        "sha256": "e15e9edbfa18f6c77b54a64c8916b79968b946b7adb86da07d58919215876167",
+        "status": "existing row file, exact cone equality checked below"
+      },
+      "seven_cones": {
+        "seconds": 28.515,
+        "stderr": "bits 7 feasible cones 812336 entropy laws 128965 max_preprimitive_ray 496 max_weight 72 max_subset_sum 244 max_abs_dot 88",
+        "sha256": "7fd5df305e699d45ed566fda84468b9775152f12fd49399cc672c028a89ce986"
+      },
+      "new_curvature": {
+        "laws": 128965,
+        "unique_cells": 413,
+        "leaves": 13214350,
+        "visited": 26299735,
+        "distinct_intervals": 295,
+        "maximum_upper_numerator": -17464264942,
+        "scale": 18014398509481984,
+        "seconds": 2.50695
+      },
+      "laws_in_shard": 128965,
+      "new_laws": 128965,
+      "union_laws": 128965
+    },
+    {
+      "ordered_position_of_repeated_positive_weight": 2,
+      "seven_rows": {
+        "seconds": 56.488,
+        "stderr": "bits 7 feasible flats 778135 entropy laws 143970 max_abs_elimination 2700 max_denominator 51 max_abs_signature 262",
+        "sha256": "4d79660adbf1540a172a38f2a20dd917b0c81741c627243acd5d4b84b85f307a"
+      },
+      "seven_cones": {
+        "seconds": 26.885,
+        "stderr": "bits 7 feasible cones 778135 entropy laws 143970 max_preprimitive_ray 496 max_weight 72 max_subset_sum 262 max_abs_dot 82",
+        "sha256": "b5d417434d7714c43089db3fc551edacd056caadf8e6f12bc1d1213ff31e799c"
+      },
+      "new_curvature": {
+        "laws": 79535,
+        "unique_cells": 417,
+        "leaves": 8298847,
+        "visited": 16518159,
+        "distinct_intervals": 295,
+        "maximum_upper_numerator": -35141017159,
+        "scale": 18014398509481984,
+        "seconds": 1.59976
+      },
+      "laws_in_shard": 143970,
+      "new_laws": 79535,
+      "union_laws": 208500
+    },
+    {
+      "ordered_position_of_repeated_positive_weight": 3,
+      "seven_rows": {
+        "seconds": 50.659,
+        "stderr": "bits 7 feasible flats 664617 entropy laws 131059 max_abs_elimination 3468 max_denominator 47 max_abs_signature 244",
+        "sha256": "74192d86ad90c877486747b3c8b994ce42ce9c78b91fa40e2f375758ed446a75"
+      },
+      "seven_cones": {
+        "seconds": 26.011,
+        "stderr": "bits 7 feasible cones 664617 entropy laws 131059 max_preprimitive_ray 325 max_weight 72 max_subset_sum 244 max_abs_dot 88",
+        "sha256": "4200fb4f40bf833d91f58acdbcbfe16d199dfd2e5fa614b935c60966fb903c41"
+      },
+      "new_curvature": {
+        "laws": 62503,
+        "unique_cells": 411,
+        "leaves": 6569427,
+        "visited": 13076351,
+        "distinct_intervals": 293,
+        "maximum_upper_numerator": -23488133920,
+        "scale": 18014398509481984,
+        "seconds": 1.25958
+      },
+      "laws_in_shard": 131059,
+      "new_laws": 62503,
+      "union_laws": 271003
+    },
+    {
+      "ordered_position_of_repeated_positive_weight": 4,
+      "seven_rows": {
+        "seconds": 39.529,
+        "stderr": "bits 7 feasible flats 517340 entropy laws 100682 max_abs_elimination 1496 max_denominator 43 max_abs_signature 222",
+        "sha256": "adee3bbfa2ef3ddc83ada72b3db4c125d0544fd703db22d27f5313c4e321651a"
+      },
+      "seven_cones": {
+        "seconds": 17.665,
+        "stderr": "bits 7 feasible cones 517340 entropy laws 100682 max_preprimitive_ray 231 max_weight 66 max_subset_sum 222 max_abs_dot 76",
+        "sha256": "6fd1355115e48cf2e54ec57212d8a67e5f20ee2a9f24dde8306ae07fabcc758d"
+      },
+      "new_curvature": {
+        "laws": 44586,
+        "unique_cells": 383,
+        "leaves": 4716709,
+        "visited": 9388832,
+        "distinct_intervals": 289,
+        "maximum_upper_numerator": -60859930895,
+        "scale": 18014398509481984,
+        "seconds": 0.93518
+      },
+      "laws_in_shard": 100682,
+      "new_laws": 44586,
+      "union_laws": 315589
+    },
+    {
+      "ordered_position_of_repeated_positive_weight": 5,
+      "seven_rows": {
+        "seconds": 27.169,
+        "stderr": "bits 7 feasible flats 341486 entropy laws 60339 max_abs_elimination 1584 max_denominator 42 max_abs_signature 196",
+        "sha256": "9e0f48bf11bb0d44087ba38a4762c5b78ad5bef2b901be09b33c0010e99d8ab6"
+      },
+      "seven_cones": {
+        "seconds": 12.08,
+        "stderr": "bits 7 feasible cones 341486 entropy laws 60339 max_preprimitive_ray 288 max_weight 72 max_subset_sum 196 max_abs_dot 88",
+        "sha256": "eebca04a09db6e5b44bc5039d1c06ff48eb1751f73a62ffda81ee4ba4083ada5"
+      },
+      "new_curvature": {
+        "laws": 26157,
+        "unique_cells": 288,
+        "leaves": 2793727,
+        "visited": 5561297,
+        "distinct_intervals": 287,
+        "maximum_upper_numerator": -209957482648,
+        "scale": 18014398509481984,
+        "seconds": 0.50431
+      },
+      "laws_in_shard": 60339,
+      "new_laws": 26157,
+      "union_laws": 341746
+    },
+    {
+      "ordered_position_of_repeated_positive_weight": 6,
+      "seven_rows": {
+        "seconds": 5.221,
+        "stderr": "bits 7 feasible flats 101735 entropy laws 16586 max_abs_elimination 420 max_denominator 22 max_abs_signature 172",
+        "sha256": "f9f35f0282f4b3c1cfe0df93b2f663e2697784cafb0aa16c837189815e3b8ca2"
+      },
+      "seven_cones": {
+        "seconds": 3.139,
+        "stderr": "bits 7 feasible cones 101735 entropy laws 16586 max_preprimitive_ray 104 max_weight 30 max_subset_sum 172 max_abs_dot 56",
+        "sha256": "3d68c8e194924dddca4f8987d1b7d915095f28970938b42d981189a5dd59dbf0"
+      },
+      "new_curvature": {
+        "laws": 7240,
+        "unique_cells": 192,
+        "leaves": 798635,
+        "visited": 1590030,
+        "distinct_intervals": 289,
+        "maximum_upper_numerator": -347558316625,
+        "scale": 18014398509481984,
+        "seconds": 0.145624
+      },
+      "laws_in_shard": 16586,
+      "new_laws": 7240,
+      "union_laws": 348986
+    }
+  ]
+}

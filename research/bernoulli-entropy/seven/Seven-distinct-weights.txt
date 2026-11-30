@@ -1,0 +1,102 @@
+Strict concavity for all seven distinct positive weights
+=======================================================
+
+Let 0<w_1<...<w_7 and S=sum_i w_i B_i, where the B_i are independent
+Bernoulli(p). The entropy H(S) is strictly concave on [0,1]. The proof
+below uses a finite, independently replayable integer certificate and
+analytic endpoint estimates. Together with Seven-repeated-weights.txt,
+Seven-five-values.txt and Seven-few-values.txt, this covers every seven-bit
+system. Removing zero increments reduces the dimension, covered separately
+through six. The arbitrary-dimension conjecture remains open.
+
+Set q=1-p, t=pq, and h=-p log p-q log q. A binary mask of cardinality k
+has individual mass m=p^k q^(7-k). Within a true equal-sum fiber C the
+entropy loss is L_C=sum_{i in C} m_i log(M_C/m_i), M_C=sum_C m_i.
+Then H=7h-sum L_C and tH''=-7+sum_C F_C, where F_C=-tL_C''.
+The charge F_C depends only on the multiset of cardinalities (k_i).
+Its exact analytic expression with scaled log and Fisher terms is in
+Rank-two-entropy.txt, part 4; that identity is valid for every cell size.
+
+Cones of possible weights
+-------------------------
+Write x_i=w_i-w_(i-1)>0 with w_0=0. The sum at mask m is v_m.x,
+where (v_m)_i is the count of mask bits at positions >=i. Initially x
+ranges through the relative interior of the nonnegative orthant, generated
+by the seven unit coordinate rays. We store a cone using generating
+integer rays R. Every point of its relative interior has a representation
+as a positive combination of all generating rays: subtract a sufficiently
+small multiple of their sum, represent the remaining cone point, then add
+back that multiple. This also holds for redundant generating rays.
+
+For a comparison form a, if all its ray evaluations are nonnegative and
+at least one is positive, its sign in the relative interior is positive,
+and likewise for the negative case. If all vanish, only zero is possible.
+When both strict signs occur, split by sign. For a.r>0 and a.s<0, a new
+zero ray is (-a.s)r+(a.r)s, normalized by its component gcd. All old zero
+rays and all such pair rays span the cone's zero section. Indeed positive
+and negative contributions to a.x can be matched by a transport matrix
+with their prescribed row and column totals; this decomposes x exactly
+into such pair rays plus old zeros. For a halfspace intersection first
+pair all coefficients of the minority sign and retain the remainder as
+old rays of the allowed sign. Thus the clipped cones are generated exactly.
+A relative-interior point of a parent cone in a sign branch lies in that
+child's relative interior: strict sign is open relative to the parent
+span, while a zero slicing plane crossing the relative interior cuts out
+a relative neighborhood inside the smaller span. All x>0 are covered.
+
+Forced blocks and possible output fibers
+----------------------------------------
+Masks with identical values on all generating rays form a forced block.
+They give the same output everywhere in the cone. Two different forced
+blocks can share an output at an interior x only if the differences
+of their evaluations have both signs on R. Consequently a true fiber
+is a union of forced blocks pairwise incomparable in coordinatewise
+ray-value order. Enumerating every such antichain may overinclude fibers;
+a certificate valid for this larger family also covers all actual fibers.
+The initial cone has 44,314 nonempty antichains and 267 distinct
+cardinality histograms.
+
+At a terminal cone and closed bias interval, give each forced block j a
+signed integer budget P_j with scale B=2^28. For every nonempty antichain
+A the checker explicitly proves
+  ceil(B * upper_bound(F_union(A))) <= sum_(j in A) P_j.
+Since the true fibers partition the forced blocks, summing inequalities
+gives tH''<=-7+(sum_j P_j)/B. The sign of an individual price is
+irrelevant. An integer charge bound is obtained via outward-rounded
+dyadic arithmetic on the entire interval with scale 2^192 and rational
+logarithm bounds. Set F=0 exactly for singleton masks. Counting digits
+of each histogram uses six bits per cardinality since binom(7,k)<=35.
+All verification uses Python's arbitrary-size integers.
+
+Certificate and results
+-----------------------
+seven_all_distinct_prices.json is a binary bias/ternary order decision
+tree with 692 terminal boxes. Each bias split occurs at the exact integer
+midpoint in the dyadic domain; each order split includes every feasible
+sign. A maximum of three order comparisons is used. In sequence these
+are w_3-w_1-w_2, w_7-w_1-w_6 and w_5-w_1-w_4. Over the complete
+region 1/1024<=p<=1/2 the largest observed price sum is 1878818768,
+which yields tH''<=-229424/268435456<0. For smaller positive biases use
+the uniform analytic endpoint estimate (1/1024 < 1/[16*7*(1+log 7)]);
+reflection covers the remaining half. Endpoint continuity gives strict
+concavity on the closed interval. This is an exact finite mathematical
+result outside Lean. No novelty or publication claim is made.
+
+From the package directory, replay the certificate with Python 3.10+:
+  python3 seven_order_certificate.py verify seven_all_distinct_prices.json
+Optional search, requiring SciPy and NumPy:
+  python3 seven_order_certificate.py search my-price-tree.json
+The optional linear optimization supplies candidate prices only. The
+verifier checks all coverage and all integer inequalities without using
+SciPy, NumPy, any floating-point entropy evaluation or an optimizer.
+
+A second verifier constructs every cone from its active constraint minors
+and tests feasibility by the exact sum of its nonnegative extreme rays.
+It obtains the forced classes by actual weighted sums of bit masks and
+enumerates their antichains in reverse order. It independently checked all
+13,884,418 integer price inequalities across the same 692 boxes. This
+audit shares only the dyadic charge calculation with the first checker.
+  python3 seven_order_minor_audit.py seven_all_distinct_prices.json
+RootSevenDistinctAudit.json records the separate local hand and replay
+audit. The local Lean modules PartitionCurvaturePrices and FiniteScoreVariance
+check the abstract partition price and pairwise variance identities.

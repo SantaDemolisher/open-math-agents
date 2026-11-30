@@ -1,0 +1,151 @@
+Entropy concavity when the subset-sum comparison space has rank at most two
+=========================================================================
+
+Let S=sum w_i B_i for N>=1 positive real weights and independent Bernoulli(p)
+bits. Put h=-p log p-q log q, q=1-p, t=pq. The comparison space D is the real
+span of the ternary vectors rho with w.rho=0. Zero increments can first be
+deleted. If dim D<=2, H(S) is strictly concave on [0,1], and its second
+derivative is negative everywhere on (0,1). The argument combines analytic
+comparisons and reproducible rational interval certificates. The entire
+theorem has not been checked in Lean. No priority or novelty claim is made.
+
+1. One signed relation costs less curvature than one bit
+-------------------------------------------------------
+An unsigned relation has signed sides of sizes 1<=r<=s and a,b=p^r q^s,
+p^s q^r. Define J(a,b)=a log(1+b/a)+b log(1+a/b) and L_rs=J(a,b).
+Summing over arbitrary assignments off the relation's support gives exactly
+L_rs as the entropy loss when only this direction causes collisions.
+
+For every interior p, -t L_rs''<1. For r=1 this is the strict second
+derivative result for the touching gain h-L_(1,s); see Touching-translates.txt
+and the local TouchingSmallLoss/TouchingLargeLoss/TouchingConcavity modules.
+For r>=2 set k=s-r and B=L_(1,k+1)=t J(p^k,q^k). Then L_rs=t^(r-1)B.
+On p<=1/2, B and B' are nonnegative. In fact for k=0 J=2 log 2 is constant.
+For k>=1, J'=k[p^(k-1) log(1+(q/p)^k)-q^(k-1) log(1+(p/q)^k)].
+For x>=1 the function log(1+x)-x log(1+1/x) vanishes at 1 and has
+derivative 2/(1+x)-log(1+1/x)>=2/(1+x)-1/x>=0. Take x=(q/p)^k.
+Thus B<=B(1/2)=2^(-k-1) log 2. With e=r-1, differentiation gives
+  -t(t^e B)'' <= t^e[-t B''+2e B] < 4^-e(1+e log 2)<1.
+The first inequality drops the nonpositive terms containing (t')² or t'B'.
+The last follows from log 2<1 and 1+e<4^e for e>=1. Symmetry handles
+p>=1/2. It follows in particular that H-(N-1)h has negative curvature
+for a rank-one law. All signs and statements concern the open interval;
+Shannon entropy is continuous at both endpoints.
+
+2. Classification of collisions
+--------------------------------
+Exactly the binary masks whose difference lies in D collide. Projecting a
+rank-two D to two independent coordinate positions is injective, so there
+are at most four unsigned ternary directions, and each fiber contains at
+most four masks. If every nonsingleton fiber has size two, its loss sums
+exactly to sum_rho L_rho: every external assignment for a direction gives
+one pair, and every pair appears once. With M<=4 directions,
+H=(N-M)h+sum_rho(h-L_rho). This has negative curvature for N>=4.
+Dimensions 1 through 6 are covered in full by the separate finite proof
+(Six-bit-certificate.txt). Rank zero gives H=Nh.
+
+If a fiber has four masks, its image on the pivot coordinates fills the
+binary square. Every full coordinate is an affine function on that square
+that takes only the values 0 and 1. Looking at its four values shows it is
+constant, an input bit, or its complement. The two independent directions
+therefore have disjoint supports. They span D. On each support the local
+sum has precisely one unsigned relation; off the supports every bit is
+decoded. Equality of the whole output is exactly equality of these block
+outputs and outside bits. The outputs are independent and H=Nh-L_1-L_2,
+which has negative curvature.
+
+Otherwise take any triple in one fiber. On the nonconstant coordinates,
+partition into blocks I_i, i=1,2,3, according to which mask is the odd
+one out. On block I_i let sigma_i be the toggle from the common pattern
+to this distinguished pattern. It has u_i entries +1 and v_i entries -1.
+Then D is spanned by sigma_i-sigma_j. If one block is empty the two
+remaining independent toggles have disjoint supports; the missing fourth
+corner is a binary mask in the same fiber. All blocks are therefore
+nonempty. Every vector in D is sum a_i sigma_i with sum a_i=0, so its
+nonzero ternary members are precisely the three unsigned directions
+sigma_i-sigma_j. Outside the three blocks all bits are decoded and split
+independently; remove them and write N for the active total length.
+
+A direction i,j can be used if the two complete blocks show opposite toggle
+states (one distinguished pattern and one common pattern), then interchanges
+these states. Only masks displaying a complete toggle state on every block
+can belong to a triple. The triple fibers are exactly the three singleton
+toggle patterns and the three double toggle patterns. Every other fiber is
+a pair or a singleton. Positivity of the weights implies the common signed
+weight w.sigma_i cannot be simultaneously strictly positive and strictly
+negative. In particular a purely positive block cannot coexist with a
+purely negative one.
+
+3. The case of at most one short direction
+------------------------------------------
+Call a direction short if its larger signed side s<=6. Retain only a short
+direction rho if there is one, or any direction if there is none, as an
+initial partition. The initial output entropy is H_0=Nh-L_rho. Its bins
+are old groups g of mass a_g. Additional grouping into final bins C of
+mass M incurs extra loss E=sum_C sum_g a_g log(M/a_g).
+  -E'' = -sum_C sum_g a_g'' log(M/a_g)
+          +sum_C (1/M) sum_{g<h} a_g a_h(d_g-d_h)^2,  d_g=a'_g/a_g.
+Writing x_i for individual string masses, the first sum is bounded using
+-x_i''<=x_i[k_i/p²+(N-k_i)/q²] and
+log(M/a_g)<=sum_{j outside g in C} log(1+x_j/x_i) for i in g.
+For the second sum, d_g is the barycenter of individual scores x_i'/x_i
+with weights x_i/a_g. Jensen bounds a_g a_h(d_g-d_h)^2 by the sum of
+x_i x_j(d_i-d_j)^2 over i in g,j in h. Replace M by the smaller x_i+x_j.
+These two estimates charge only pairs crossing old groups. Their relations
+are among the other two directions, each of signed larger side s>=7.
+The per-relation bound in Sparse-relations-concavity.txt gives
+  -t E'' <= N sum_(new rho) 7s/2^(s+1) <= 98N/256.
+As -t L_rho''<1, t H''< -N+1+98N/256<0 for N>=2.
+
+4. Two short directions give a bounded residual
+------------------------------------------------
+For blocks (a,b),(c,d), the signed sizes are a+d,b+c. Two short edges
+cover all three blocks. Every individual sign count is at most 6, each
+edge covers at most 12 coordinates, and the shared block is nonempty;
+hence N<=23. Enumerate all unordered triples of nonzero blocks in
+{0,...,6}² with at least two short edges, remove incompatible pure signs
+as above, and identify simultaneous complement. Allowing an unrealizable
+pattern is harmless. Removing N<=6 leaves 2,164 patterns.
+
+For each pattern compute the loss in two ways. The first starts with the
+three individual direction losses (each already summed over all outside
+assignments). Within each saturated triple subtract its three pair losses
+and add the actual ternary loss. The atom degrees in the singleton-toggle
+triple are K_i=u_i+sum_(j!=i) v_j; for double toggles use N-K_i. In the
+second computation explicitly encode both endpoints of each direction as
+bit masks; for each assignment of the unaffected block union the two masks.
+Sum the exact losses of resulting connected components directly. The direct
+union system checks exactly two components have size three and all others
+have size two.
+
+For a full component with ordered atom degrees k_i in d bits, its masses
+m_i=p^k_i q^(d-k_i). Set j=min k_i, z=p/q, A=sum_i z^(k_i-j).
+Its contribution to minus t times loss curvature is
+ -t sum_i m_i'' [log A + (k_i-j) log(q/p)]
+   + sum_(i<b) m_b z^(k_i-j) (k_i-k_b)^2 / (A t).
+This uses (log m_i)'-(log m_b)'=(k_i-k_b)/t and the pairwise variance
+identity. The denominator A>=1 avoids division by very small atom masses.
+Computations use outward dyadic intervals with integer scale 2^192 and
+rational Taylor bounds on log; see two_minimum_boundary.py. On the half
+interval [1/2048,1/2] repeatedly bisect until -N plus the upper bound
+for the total negative scaled loss curvature is strictly negative. For
+0<p<=1/2048 apply the uniform endpoint estimate since N<=23, log N<4 and
+16*23*5<2048. Complement symmetry gives 1/2<p<1. No floating arithmetic
+decides a certificate inequality.
+
+Reproduce from this directory (Python 3.10+):
+  python3 rank_two_certificate.py
+  python3 rank_two_components.py
+The first certificate groups 2,096 distinct expansions and proves all on
+6,531 terminal intervals. Exact bounds and the independently generated
+direct component totals are in the matching JSON files.
+
+The direct component pass obtains 2,096 distinct signatures and 10,210
+terminal intervals. Local independent Lean modules RankTwoTernaryRows,
+RankTwoRowDichotomy and RankTwoKernelDichotomy formalize the row types,
+the three directions, and the disjoint-support alternative. Their source
+hashes follow. These structural checks leave the full entropy theorem
+outside Lean.
+6936d34dca25a02126c6851b6187473dace70f0a4b55c435a3c3a04306b3d9aa  work/root_probability/RankTwoTernaryRows.lean
+f345258f034af704a2af68953202be51ee715d41d0cb8c1dff080f8d94d6c4f2  work/root_probability/RankTwoRowDichotomy.lean
+ef85fee45fa7189855c71403605dcab91fc4d62a2a325eec87637929c243ff77  work/root_probability/RankTwoKernelDichotomy.lean

@@ -1,0 +1,44 @@
+Exactly five distinct weights among seven positive Bernoulli bits
+================================================================
+For every such real weight vector the weighted-sum entropy has negative
+second derivative on 0<p<1 and is strictly concave on [0,1]. This is a
+reproducible exact finite computation outside Lean. It extends the separate
+certificate for at most four distinct weights. The scripts derive the
+arrangement and row-space programs from the same width-audited sources
+used in the six-bit and at-most-four-value packages.
+
+Two algorithms enumerate all ordered multiplicity compositions of length
+five, each totaling seven. Both find 182,593 feasible flats and exactly
+the same 52,642 law signatures by full set equality. The row-space output
+hash, cone output hash and observed integer bounds are in
+seven_five_geometry.json. seven_interval.cpp checks every law on
+[1/1024,1/2] using outward rounding at scale 2^54, precomputed exact
+rational logarithm enclosures and H''=-sum[m'' log m+(m')²/m].
+It checked 5,808,469 terminating intervals, with largest certified upper
+bound -45712934530/2^54. The seven-bit uniform endpoint result covers
+smaller p and bias reflection covers p>1/2. 41 evenly spaced rows were
+independently reconstructed from their exact row basis and checked in the
+Python interval implementation; see seven_five_crosscheck.json.
+
+Each mass polynomial has degree seven and integer Bernstein numerators
+bounded by binom(7,k). The C++ checker validates those totals, tests the
+largest mixed products against signed 128-bit limits before multiplying,
+checks |m'| lower estimates <=7, checks log-range bounds and each cell
+upper bound in absolute value <2^100. The final sum of at most 128 such
+terms fits signed 128 bits. Dyadic multiplications of mass powers before
+derivatives have magnitude at most 2^108. Derivative and second-derivative
+linear combinations have at most 128 string contributions and elementary
+factors at most 84. Fisher division uses the floor of a nonnegative integer
+ratio. A vanishing dyadic mass lower bound uses m>=p^7 when p<=1/2.
+The rounded log uses the enclosing two grid points with mantissa mesh
+1/4096. All assertions must remain enabled.
+
+Run in a fresh local temporary folder via these commands from the package:
+  python3 seven_five_geometry.py five-work
+  python3 make_log_grid.py > five-work/log_grid.txt
+  c++ -O3 -std=c++17 seven_interval.cpp -o five-work/interval
+  five-work/interval five-work/log_grid.txt five-work/seven_rows.txt
+  python3 seven_five_crosscheck.py five-work/seven_rows.txt
+The two enumerators took 5.6 and 4.2 seconds on the reference machine,
+excluding compilation. The numerical proof took 1.03 seconds after input
+parsing. Large fully reproducible raw row and cone tables are omitted.

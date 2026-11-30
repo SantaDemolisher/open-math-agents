@@ -1,0 +1,19 @@
+{
+  "dimension": 7,
+  "witness": [
+    0,
+    31,
+    121,
+    122,
+    84,
+    103,
+    75,
+    51,
+    44
+  ],
+  "ordered_catalogue_inner_products_checked": 576,
+  "minimum_inner_product": 1,
+  "integer_size_comparison": "128>9^2",
+  "certificate_sha256": "271f20d7f7db8c920303e0bf63d936bb8edc925d81c2c115af5c33b994f96d25",
+  "status": "exact computational certificate; full Lean disproof not yet checked"
+}

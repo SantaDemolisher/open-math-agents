@@ -1,0 +1,34 @@
+Seven Bernoulli bits with a repeated positive weight
+==================================================
+With exactly six distinct positive weights there are six multiplicity
+compositions, indexed by the rank 1 to 6 of the repeated weight. Each
+is enumerated separately by exact row-space and cone arithmetic with
+the full set of law signatures compared for equality. Packed binary
+keys retain the entire vector, so dictionary hash collisions cannot
+merge distinct laws. A SQLite primary key records already checked laws
+across compositions. Only newly identified laws need a curvature check.
+The certificate stores both source-output hashes, the count for each
+position, and dyadic outward curvature bounds. The generated row table
+for the first composition was preserved from its original complete
+enumeration and compared in full with a newly derived cone table.
+
+Totals: 3,215,649 ordered strata, 581,601
+per-shard law occurrences, 348,986 distinct laws over the six
+positions, 36,391,695 stopping intervals, and largest checked
+curvature upper numerator -17464264942 over 2^54. Hence H is strictly
+concave on [0,1] for all seven-bit laws with exactly one repeated pair.
+Together with Seven-five-values.txt and Seven-few-values.txt this covers
+all seven positive weights with at least one repetition. This finite proof
+is outside Lean; the case of seven distinct positive weights is separate.
+Delete zero increments before applying this statement.
+
+From this directory, using an initially empty local temporary subfolder:
+  mkdir tied-work
+  c++ -std=c++17 -O3 seven_interval.cpp -o tied-work/seven_interval
+  python3 make_log_grid.py > tied-work/log_grid.txt
+  for i in 0 1 2 3 4 5; do python3 seven_tied_shards.py tied-work "$i" || break; done
+Each completed composition must be integrated exactly once; restart in a
+fresh temporary folder if re-running. The geometry program checks arithmetic
+widths and enforces a 900,000 feasible-space guard per composition; all six
+completed. Timings for individual phases are given in the certificate.
+For the curvature formula and fallback bounds see Seven-five-values.txt.

@@ -1,0 +1,27 @@
+{
+  "bits": 7,
+  "max_distinct_weights": 4,
+  "geometry": {
+    "seven_rows": {
+      "stderr": "bits 7 feasible flats 10264 entropy laws 5559 max_abs_elimination 280 max_denominator 21 max_abs_signature 100",
+      "elapsed_seconds": 0.352,
+      "source_sha256": "b6580953fb72263a240581b1aa7716e23ec5249308d54b4b4d19e65216f3a30a",
+      "data_sha256": "e82f43e6e2a8ca4214859e1ec037cc668cf2b663742f54637297f99afef94955"
+    },
+    "seven_cones": {
+      "stderr": "bits 7 feasible cones 10264 entropy laws 5559 max_preprimitive_ray 117 max_weight 30 max_subset_sum 100 max_abs_dot 28",
+      "elapsed_seconds": 0.222,
+      "source_sha256": "af094fc3bc321450c6d8e560a1423db81cc9e59f96789af0593640a35d17d55b",
+      "data_sha256": "059200da731857d8818486d949f8218432f7aaf7af546342cd28749c7001a720"
+    },
+    "unique_laws": 5559
+  },
+  "curvature": {
+    "leaves": 672254,
+    "nodes": 1338949,
+    "largest_curvature_upper_numerator": -171011500826,
+    "scale": 18014398509481984,
+    "lower_bias": "1/1024",
+    "elapsed_seconds": 219.467
+  }
+}

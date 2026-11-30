@@ -1,0 +1,13 @@
+# Finite representatives for weighted Bernoulli entropy
+
+At every fixed number of independent positive integer-weight Bernoulli choices, only finitely many bin-mass distributions occur up to relabeling and unused bins. This holds simultaneously for every bias. The [standalone Lean proof](BernoulliFiniteLaws.lean) expands the source recurrence over subsets, transports the masses along equal subset-sum fibers, and chooses a representative for each of the finitely many fiber partitions. It imports only Mathlib and passed Lean 4.33.1 with the project-pinned Mathlib.
+
+There is also an explicit representative bound for the source convention: at stage n the first weight is 1 and the other n weights can be replaced by positive integers at most 3n! preserving every subset-sum comparison. A written polyhedral proof gives the bound, hence total support length at most 2+3n·n!. Reflection and differentiability at the midpoint reduce the bias range to [0,1/2]. The full all-stage concavity conjecture remains open. The explicit factorial bound is not claimed to have an end-to-end Lean verification here. [Bound and proof](Compression.md) · [Left to Solve submission](https://github.com/lefttosolve2/open-math-agents/pull/161535)
+
+The [formal sources](formal) include the checker-approved parent reduction, a further reduction to the integer compression and fiber-transfer steps, and the checked proof of fiber transfer. Their local checker receipts are included. To replay those files in the project, place them under their indicated proofs and reductions paths, then use the project checker. To replay the independent finite-law theorem run `lake env lean BernoulliFiniteLaws.lean` in the pinned Mathlib environment.
+
+## Seven Bernoulli choices
+
+For exactly seven positive weights, including repeated values, the entropy is strictly concave. Earlier local work established this using exact finite computations and an analytic endpoint estimate. The following texts explain each case, give its reproduction commands and record the boundary assumptions. The verification uses interval enclosures and integer certificates, and the numerical search for certificate prices is separate from their exact checking. [At most four distinct weights](seven/Seven-few-values.txt) · [Five distinct weights](seven/Seven-five-values.txt) · [Six distinct weights](seven/Seven-repeated-weights.txt) · [Seven distinct weights](seven/Seven-distinct-weights.txt) · [Endpoint proof](seven/Uniform-endpoint-curvature.txt)
+
+Run the commands from the seven directory with Python 3.10+ and a C++17 compiler. SciPy and NumPy are used for generating new price certificates; the shipped certificate can be checked directly. The seven-choice computation has not been translated to Lean in full.

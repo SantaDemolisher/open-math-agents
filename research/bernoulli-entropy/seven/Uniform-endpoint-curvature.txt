@@ -1,0 +1,56 @@
+Strict endpoint curvature for arbitrarily many weighted Bernoulli bits
+===================================================================
+
+Let N>=1, let w_1,...,w_N be arbitrary positive real weights, and let H(p)
+be the Shannon entropy of their weighted sum for iid Bernoulli(p) bits.
+Set b_N = 1/[16 N (1+log N)]. For every 0<p<=b_N,
+
+                   H''(p) <= -3 N/(32p).
+
+Reflection gives H''(p) <= -3N/[32(1-p)] for 1-b_N<=p<1. This is a
+dimension-uniform analytic partial result for the catalogue problem; it
+applies to every stage, including those with arbitrarily many overlaps.
+The middle range remains open beyond the finite certificates. This proof
+is mathematical and has not been checked in Lean.
+
+Write q=1-p. For each attainable weighted sum s, its mass m_s(p) is a
+positive polynomial on (0,1). Then
+   H'' = -sum_s m_s'' log m_s - I,
+   I = sum_s (m_s')^2/m_s.
+This uses sum_s m_s''=0.
+
+Fisher lower bound. The zero-weighted-sum bin is exactly the all-zero
+bit string, since every weight is positive. It has probability q^N.
+Cauchy-Schwarz bounds the contribution from all remaining bins below by
+the square of the sum of their derivatives divided by the sum of their
+masses. Including the zero bin gives
+   I >= N^2 q^(N-2)/(1-q^N) >= N q^(N-2)/p.
+The final inequality uses 1-q^N <= Np.
+
+Averaged log upper bound. Fix an ordered pair of distinct coordinates j,k.
+In the product-rule expansion of a bit-string probability, differentiating
+these coordinates gives their two signs times the probability r(x) of the
+remaining N-2 coordinates x. Write u,v for the choices at the differentiated
+coordinates, and t(0)=q,t(1)=p. Their resulting bin s has
+   m_s >= r(x)t(u)t(v).
+Because -log m_s is nonnegative, discarding the signs and using this lower
+bound on bin mass yields an upper bound on the contribution to -sum m_s'' log m_s.
+Sum over all four (u,v). For each x,
+   sum_(u,v) -log[r(x)t(u)t(v)] = -4log r(x)-4log(pq).
+Averaging over x gives 4[(N-2)h(p)-log(pq)], with h the binary entropy,
+because the entropy of N-2 independent bits is (N-2)h(p). Summing over the
+N(N-1) ordered coordinate pairs gives
+   -sum_s m_s'' log m_s <= 4N(N-1)[(N-2)h(p)-log(pq)].
+
+Explicit range. First assume N>=2. Put u=Np and l=log(1/p). In the stated
+range, u<=1/16 and u*l<=3/16. To see the second inequality, x log(1/x)
+is increasing up to 1/e, and
+   log(16 N (1+log N)) <= 3 + 2 log N <= 3(1+log N).
+Here log 16<3 and log(1+x)<=x for x>=0. The cutoff is at most 1/16<1/e.
+Also h(p)<=p(l+1), since -q log q<=p, and -log q<=p/q<=2p. Hence
+   (p/N)[-sum_s m_s'' log m_s]
+    <= 4u[(1+u)l+u+2p]
+    <= 4(17/16)(3/16) + 12(1/16)^2 = 27/32.
+Bernoulli's inequality gives q^(N-2)>=1-(N-2)p>=15/16. The Fisher lower
+bound therefore yields (p/N) H'' <= 27/32-15/16 = -3/32. When N=1,
+H''=-1/(pq), so the same stated bound follows directly.

@@ -1,0 +1,40 @@
+Seven Bernoulli bits with at most four distinct positive weights
+===============================================================
+
+For any seven strictly positive REAL weights taking at most four different
+values, the entropy of their weighted iid Bernoulli(p) sum is strictly
+concave on [0,1], allowing arbitrary within- and cross-cardinality
+collisions. This is a finite exact computer-assisted theorem outside
+Lean. Zero weights can be removed and the cases with fewer than seven
+active bits are handled by the earlier certificates.
+
+The two independently checked collision enumerators from the six-bit
+package apply with seven Boolean coordinates while retaining at most
+four positive successive gap variables. Ordered compositions of 7
+encode multiplicities. Subset mask field width is now SIX bits:
+choose(7,3)=35<64 and eight six-bit fields fit inside uint64.
+seven_few_weights.py makes these explicit and limited changes to each
+checked source, compiles with all arithmetic assertions, and compares
+the complete law sets. Row-space enumeration and independent nonnegative
+extreme-ray intersection each found 10,264 feasible strata and precisely
+5,559 distinct joint cardinality laws. The recorded source/file hashes
+and observed arithmetic width maxima are in seven_four_certificate.json.
+The proof of coverage is identical to the six-bit rank/intersection
+argument in this folder, restricted only by the number of distinct
+weight values, with no restriction on their actual magnitudes.
+
+Every printed law is also reconstructed using exact rational kernel
+coordinates in Python. Each of its seven-bit mass-polynomial cells is
+checked by the existing exact integer interval curvature rule using
+p in [1/1024,1/2]. In total 672254 terminal closures over 1338949
+tree nodes passed. The largest upper bound on H'' was
+    -171011500826 / 18014398509481984.
+For 0<p≤1/1024 use the analytic endpoint theorem in
+Uniform-endpoint-curvature.txt: 1/[16·7·(1+log 7)] exceeds 1/1024. Reflection and endpoint
+continuity complete the strict-concavity proof.
+
+Reproduce from this folder with
+    python3 seven_few_weights.py ./seven-four-test
+The geometry passes took 0.352 and 0.222 seconds excluding compilation;
+the Python rational reconstruction and curvature stage took 219.467
+seconds on the original machine. No geometry data download is needed.

@@ -1,0 +1,16 @@
+{
+  "subcase": "exactly five distinct seven-bit weights",
+  "laws": 52642,
+  "enumeration": {
+    "seven_rows": {
+      "stderr": "bits 7 feasible flats 182593 entropy laws 52642 max_abs_elimination 1452 max_denominator 37 max_abs_signature 148",
+      "seconds": 5.591,
+      "sha256": "690367f88d7c228c0c9ab558c0e0014c57b01a58a3a1c85305a916bccf3288d9"
+    },
+    "seven_cones": {
+      "stderr": "bits 7 feasible cones 182593 entropy laws 52642 max_preprimitive_ray 276 max_weight 50 max_subset_sum 148 max_abs_dot 64",
+      "seconds": 4.175,
+      "sha256": "c8b45166cb7cddca5012eae60c0dcbc01f82c6f783e27edea5ab2c6ce9fea067"
+    }
+  }
+}
