@@ -1,0 +1,13 @@
+Exact classification at weight 14 with at most three runs of binary ones
+
+There are 205 odd numbers n with w(n)=w(n²)=14 and at most three maximal runs of consecutive ones in n. There is one with one run, 23 with two runs, and 181 with three runs. The respective largest values are 16,383, 16,785,407 and 17,188,255,745. The last has binary length 35. The list is in three-runs.json. These conclusions follow from the elementary bounds below and the exact replay in three_runs.py.
+
+Write M(u)=2^u−1. For u≤v, M(u)M(v)=(2^u−2)2^v+(2^v−2^u+1). The two parts occupy disjoint positions, and have respectively u−1 and v−u+1 ones. Hence every M(u)M(v) has max(u,v) ones. In particular M(14) is the one-run solution.
+
+For two runs n=x+2^p y with x=M(a), y=M(14−a), one needs p≥a+1 to keep the runs separate. Once p reaches the maximum of the lengths of x, x² and 2xy, all three square blocks separate. The resulting weight exceeds 14 by the product identity. The smaller displacements form a finite direct test.
+
+For three runs write n=A+2^pB+2^(p+g)C with A=M(a), B=M(b), C=M(c), a+b+c=14, p≥a+1, g≥b+1. Put L=31. The six square terms start at positions 0, p, 2p, p+g, 2p+g, and 2p+2g, with unshifted bit length ≤L including the off-diagonal factor two. If both p and g are at least L+1 then every pair of starting positions is separated by at least L+1, except possibly 2p and p+g. Adding that pair can extend its larger upper boundary by at most one bit, so its sum also remains isolated from the four other blocks. The four isolated terms contribute a+max(a,b)+max(b,c)+c ones, and the middle contributes at least one. Their sum exceeds 14.
+
+It remains to consider p≤L or g≤L. In the first case set x=A+2^p B and y=C, with final displacement h=p+g. In the second case take x=A and y=B+2^g C, with h=p. There are finitely many choices for the short gap and the three run lengths. For each x,y, beyond h=max(bitlength(x),bitlength(x²),bitlength(2xy)) the square weight is w(x²)+w(xy)+w(y²). The program verifies that this value differs from 14 in every case. It checks each smaller allowed h directly and removes duplicates when both gaps were small. This proves completeness for all binary lengths without using the full weight-14 finiteness proof.
+
+Separately the odd integer 77,672,895,924,776,174,610,415,617 has binary length 87 and has w(n)=w(n²)=14. It exceeds the 2^80 search limit in Section 7 of Aloui et al. It is obtained from the twisted (14,15) family in the companion note at t=9 by choosing the boundary shift h=52, where two square blocks overlap. The result for three runs shows why a wider class of binary patterns is needed to find it.

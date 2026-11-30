@@ -1,0 +1,17 @@
+Every seven-term positive polynomial has square coefficient weight at least fifteen
+
+Write W(F) for the sum of the binary digit weights of its positive coefficients. Each nonzero output coefficient contributes at least one. If |S+S|≥15 there is nothing to prove. The seven-support shape classification reduces the remaining cases to the consecutive progression 0123456 and one-hole progression 0123457, up to translation, positive dilation, and reflection. These transformations preserve the individual coefficient products and collisions. The classification is elementary by prefix growth (SevenSupport14.txt, section 1), or follows from the integer 3k−4 theorem and checking all seven-element subsets of an eight-point progression.
+
+Call a coefficient pure if it is a power of two. In a pure slot with at least two positive integer summands, the least 2-adic valuation must occur at least twice. If it were unique, division by its power of two would yield an odd integer greater than one. For a triple, write T(a,b,c) to mean that the minimum occurs at least twice. For a double, both valuations must agree. Write t_i for the valuation of the input at exponent i. A raw cross product at i,j contributes with valuation t_i+t_j+1, while a square has valuation 2t_i. Subtracting any integer affine function of i from t_i translates every valuation in a fixed output slot by the same amount. This allows normalization of any two consecutive t_i to zero, with the remaining t_i still integral.
+
+For the AP, first normalize t_5=t_6=0 and suppose degrees 9 and 10 are pure. Their double-slot conditions give t_4=t_3=−1. Set x=t_1, y=t_2 and z=t_0. Purity at degree 7 gives T(x,y,−2), purity at 4 gives T(z,x,2y), and purity at 5 gives T(z,x−1,y−1).
+
+The five slots {4,5,7,9,10} cannot all be pure. If x=y≤−2, degree 5 forces z≥x−1 and degree 4 forces z=2x<x−1. If x=−2<y, degree 5 forces z=−3. The degree-4 list (−3,−2,2y) has a unique minimum since 2y cannot equal −3. If y=−2<x, degree 5 again forces z=−3, while the degree-4 list (−3,x,−4) has a unique minimum. The three cases exhaust T(x,y,−2).
+
+The five slots {2,4,7,9,10} cannot all be pure either. Purity at 2 forces z=2x−y−1. If x=y≤−2, the list for degree 4 is (x−1,x,2x), uniquely minimized at 2x. If x=−2<y, then y≥−1 and the first entry −5−y is strictly smaller than either −2 or 2y. If y=−2<x, the entries are (2x+1,x,−4) and x≥−1, so −4 is uniquely minimal.
+
+Each of these two obstructing sets and its reflection about degree 6 contains a nonpure coefficient. No single degree lies in all four sets. Hence at least two of the thirteen AP output coefficients have weight at least two, giving W(P²)≥15.
+
+For the one-hole shape normalize t_0=t_1=0. If all fourteen output coefficients were pure then degrees 2,3 give t_2=t_3=−1. Write x=t_5. Degree 10 gives t_7=2x, and degree 4 has valuations t_4+1,0,−2, forcing t_4=−3. The degree-8 valuations are 2x+1,x,−6. If x≤−4 then 2x+1≤−7 is the unique minimum, and if x≥−3 then −6 is the unique minimum. Thus a nonpure coefficient occurs, giving W(P²)≥15 in this last case as well.
+
+The proposition assumes no bound on input coefficient weight. In particular, seven-term polynomial candidates at weight fourteen are excluded. The project digit problem requires a separate reduction connecting integer solutions to multiblock positive polynomials.

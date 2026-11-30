@@ -39,9 +39,15 @@ If S is the support of P and m=|S|, every element of S+S occurs in P². There ar
 | 4 | The sumset and the budget restrict collisions. The eight-position shape and the four-term arithmetic progression are excluded by the isolated coefficient weights and compatible shifts in the mixed slots. [Four coefficients](three-four/FourSupport.md) |
 | 5 | Counting and Freiman’s integer 3k−4 theorem restrict the shapes. Odd parts and powers of two are dealt with separately, including unbounded families. [Five coefficients](five-seven/FiveSupport14.txt) |
 | 6 | The remaining shapes have few excess bits in the square. Single-bit slots give effective bounds on odd parts, and the valuation constraints close the finite cases. [Six coefficients](five-seven/SixSupport14.txt) |
-| 7 | The support is a progression or a progression with one hole. The square has at most one bit beyond one per occupied position. [Seven coefficients](five-seven/SevenSupport14.txt) |
+| 7 | The support is a progression or a progression with one hole. The square has at most one bit beyond one per occupied position. [Seven coefficients](five-seven/SevenSupport14.txt) · [Short direct proof for arbitrary positive coefficients](five-seven/SevenUniversal14.txt) |
 
 This proves finiteness without enumerating the elements of S(14). Each numerical bound in the enumerations applies to a normalized case proved exhaustive in the corresponding text. The computations use no sampling.
+
+## Effective bounds and exact small families
+
+A carry forest also gives an explicit upper bound whenever a fixed pair of input and output weights has finitely many odd solutions. Put d=k−1 and R=k(k+1)/2−l for input weight k≥2 and square weight l. Every finite family has largest binary exponent at most d(R+2)·2^(d−1). For k=l=14 this gives 4,952,064. The same argument supplies a finite, generally impractical window for deciding infinitude at any fixed admissible pair. [Determinant bound and decision window](bounds/FiniteBitBound.txt)
+
+Exactly 205 odd equal-weight-14 solutions have at most three maximal runs of ones in their binary expansion. The counts for one, two and three runs are 1, 23 and 181. The largest three-run solution has binary length 35. An example with more runs, 77,672,895,924,776,174,610,415,617, has binary length 87. Section 7 of Aloui et al. reports a search below 2⁸⁰ and discusses the related twisted weights (14,15). [Proof and example](bounds/ThreeRuns.txt) · [All 205 integers](bounds/three-runs.json) · [Exact enumeration](bounds/three_runs.py)
 
 ## Reproduction
 
