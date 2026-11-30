@@ -36,3 +36,5 @@ For fixed m≤3, choosing r=1/2 sharpens the displayed coefficient at the cost o
 fₘ(N) ≤ T₀(N−D_N/4+3√3/16) + m(1−π/4)  for N≥7.
 ```
 In particular the lower limit of (T₀N−fₘ(N))/√N is at least T₀/(4√α), where α=√3/4 is the diameter-based coefficient. No optimality claim is made for this numerical coefficient.
+
+If the unrestricted sharp-constant conjecture C=T₀ holds, the unrestricted sequence itself would satisfy T₀N−f(N)=Θ(√N), by the unrestricted thickening upper bound and the same disk lower construction. The exact coefficient above for low and three-component maximizers is not asserted for unrestricted configurations.

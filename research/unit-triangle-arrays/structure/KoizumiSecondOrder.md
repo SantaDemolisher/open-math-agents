@@ -53,3 +53,33 @@ Apply this to optimizers, using the disk lower bound already established. This p
 ### Rigidity
 
 If |Pₙ|=T₀N−T₀d₀√N+o(√N), the same inequality forces d_N/√N→d₀. On a subsequence of normalized hulls converging to an ellipse, extract a limit of the maximizing triangles as well. It has area one and diameter d₀, so equality in the diameter-area inequality makes it Euclidean equilateral. It maximizes area in the limiting ellipse. Pulling it back to the unit disk by an affine isomorphism gives an equilateral inscribed triangle there. A linear isomorphism taking one equilateral triangle to another is a similarity (its action on two difference vectors preserves their Gram matrix up to scale). The limiting ellipse is therefore a disk, and its area fixes the radius r₀. Continuity of centroids for nondegenerate convex-body limits fixes its center at the origin. Every possible limit agrees, establishing Hausdorff convergence.
+
+### Eccentricity penalty
+
+The upper argument quantifies how the second-order deficit restricts a possible limiting ellipse. Suppose a subsequence of centered hulls H/√N converges to an ellipse of semiaxes a≥b and area T₀. Write e=a/b, so ab=r₀². Among its maximum-area inscribed triangles, the least possible diameter is
+```
+(d₀/2)√(3e+1/e).
+```
+Indeed these triangles are the affine images of inscribed equilateral triangles in the unit disk. The three side directions before applying the diagonal map of axis lengths a,b are spaced by 60 degrees modulo 180. One is within 30 degrees of the major axis, giving a side of length at least (√3/2)√(3a²+b²). Choosing two sides at angles ±30 degrees to that axis attains the minimum possible largest length. Therefore the deficit along this subsequence obeys
+```
+liminf (T₀N−|Pₙ|)/√N ≥ (T₀d₀/2)√(3e+1/e).
+```
+This strictly exceeds the optimal coefficient whenever e>1 and reduces to the disk coefficient at e=1.
+
+### An explicit disk lower bound to constant order
+
+Let h(R) be the greatest A+d inside the closed radius-R disk. For t=1/R let y=y(t) be the positive root of 2y²+(1+2t)y−1=0. Then
+```
+h(R)=R²√(1−y²)(1+y+2t).
+```
+For a longest side of length d=2R√(1−y²), its supporting line is at distance at most Ry from the center. The opposite vertex has height at most R(1+y). This gives the displayed expression as an upper bound optimized over 0≤y≤1; differentiation gives exactly the stated unique maximizing root. Since y(t)≤1/2, the full chord together with the farthest point on the opposite side of the disk realizes this bound with that chord actually longest.
+
+At t=0 one has y=1/2 and y′=−1/3. The first two derivatives of the maximizing value of √(1−y²)(1+y+2t) are √3 and 2/(3√3) at zero (the first derivative is 2√(1−y²)). Thus
+```
+h(R)=αR²+√3R+1/(3√3)+O(1/R).
+```
+Choose R_N as the unique positive solution of h(R_N)=N. Each triangle of distinct points in the open disk has A+d<N by a small dilation about the center, and repeated triples also satisfy the inequality. Averaging shifts gives at least ⌈πR_N²⌉ sites in one connected configuration. Solving the expansion yields the sharper one-sided lower estimate
+```
+πR_N² = T₀N − T₀d₀√N + 20π/27 + O(N⁻¹ᐟ²).
+```
+No matching constant-order upper bound is asserted.
