@@ -84,3 +84,8 @@ For a two-parameter law, take all pair differences in all interior slots. If any
 Running the residue check on both collections excludes U>1, V>1, and Z>1 in every possible combination. Thus all seven inputs are powers of two. The carry enumeration then forces the displayed progression row or its reflection. Together with the three nonprogression rigidity arguments this establishes the full four-template list for arbitrary positive coefficients.
 
 Run `python3 verify_equality.py` for the full classification replay. The auxiliary `python3 sharp_compact.py` independently verifies the sharp lower bound 17.
+
+
+## First weight above the minimum
+
+Among seven-term polynomials with W(P)≥8, the minimum of W(P²) is 18. Every polynomial with W(P²)=17 has seven powers of two as coefficients, hence W(P)=7. For attainment at the next weight, the consecutive coefficients (1,2,2,4,6,4,4) have weight 8. Squaring gives (1,4,8,16,32,48,64,80,84,80,64,32,16), of total binary weight 18.
