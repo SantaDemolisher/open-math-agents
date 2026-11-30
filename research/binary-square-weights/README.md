@@ -57,6 +57,8 @@ The exact minima of W(P²) for support sizes one through nine are 1, 3, 5, 8, 11
 
 The seven-support exclusion for the weight-14 conjecture is now fully formal: for every polynomial P over the natural numbers with exactly seven occupied coefficients, Lean proves W(P²)≥15. [Lean source](SevenSupportTheorem.lean) · [Axiom report](seven-lean-axioms.txt)
 
+For every weight k, the odd equal-weight squares with exactly three runs of binary ones have binary length below 6k. At k=15 there are exactly 235, despite the infinite unrestricted family. [Proof over all weights and enumeration through k=45](bounds/three-general/README.md)
+
 ## Reproduction
 
 Run `python3 verify.py` with assertions enabled, Python 3.10 or newer, SymPy, and clang++ with C++17 and 128-bit integers. The script regenerates the finite cases, compiles the search programs in temporary storage, and checks the results. No network connection is needed once the dependencies are installed. The [replay transcript](replay.txt) records the result of the local run.
