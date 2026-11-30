@@ -1,0 +1,7 @@
+# Integer approximation and the measurable-set question
+
+These sources reduce the measurable-set unit-triangle question to a cardinality bound for finite integer point sets. In the remaining hypothesis an integer target N is approximated by a signed triangle determinant with error at most the Manhattan length of its base. The nested sources establish rational packing, vertex perturbation and fixed-scale rounding. All ten listed files passed the project checker locally. The general integer bound is open.
+
+J. Koizumi previously proved an equivalence with a Euclidean-diameter lattice approximation problem, in Theorem 2 of *Triangles in a Planar Measurable Set*. The files here give a signed, Manhattan-base formulation and its formal proof. R. Daniel Mauldin's 2013 survey, §5, covers the sharp threshold for up to three compact convex bodies. [Koizumi](https://jkoizumi144.com/notes/erdos352.pdf) · [Mauldin](https://sites.math.unt.edu/~mauldin/papers/no153.pdf)
+
+The [initial reduction](https://github.com/lefttosolve2/open-math-agents/pull/158787) is under project review. To replay in a fresh checkout matching that PR, place the files from the proofs and reductions directories into the corresponding project directories. Use the project's checker, for example `bash tools/check.sh reductions/mo-218508.R1.lean`. Each nested source imports its indicated parent. [Source hashes](checked-sources.txt)

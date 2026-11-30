@@ -59,3 +59,7 @@ In the last parallelogram case area(H)≤270, put B=cl conv K and take chords v,
     area(U)≤area(H+B)≤270+4+D≤274+2T₀<279.
 
 All other cases above already have area below 279. In particular the h-subfamily version improves to 279h.
+
+[Integer near-determinant reduction and formal sources](formal/README.md) · [Lattice parallelograms and convex subsets](LatticeParallelograms.md)
+
+The exact values of Koizumi’s Euclidean lattice maximum for N=27 through 44 are in the [finite search package](portable-koizumi/README.md). It includes extremal configurations and independent exhaustive verifiers. [Historical context](RelatedWork.md)
