@@ -1,0 +1,7 @@
+# An eventual four-translate lattice corollary
+
+Restrict Koizumi's N-avoiding lattice configurations to unions of at most four translates of one finite template connected by steps of Euclidean length at most 4 (a single translate is permitted). For all sufficiently large N their maximum is precisely the all-low maximum g(N). In particular they have the same second-order asymptotic and disk limit as in KoizumiSecondOrder.md.
+
+Use the all-N open-square transfer. Within a step-connected template all points have one signed threshold column, so replacing the unit cell union of each template translate by its convex hull preserves every ordered product's strict side of area N. After scaling lengths by 1/√N the result is an avoiding union of at most four translates of a common bounded open convex body K containing the scaled unit cells. Its area is at least |P|/N.
+
+If |P|/N→T₀ then eventually area(K)>V₀=(44−8√22)/11, because area(K)≥|P|/(4N) and T₀/4>V₀. The common-convex-core theorem then proves every rainbow product has triangles below unit area; hence all original lattice triples have A+d<N. More generally any configuration with |P|>4V₀N in this class is already all-low. A four-translate upper bound T₀N follows without the near-optimal assumption: if |P| exceeded it, the same argument would force all triples low, contrary to the one-class continuum bound. Since g(N)/N→T₀ and its maximizers are eventually axis-step connected, they belong to the restricted class using just one template and one translate. This proves eventual equality.

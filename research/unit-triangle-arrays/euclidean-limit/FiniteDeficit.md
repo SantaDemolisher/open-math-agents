@@ -29,10 +29,10 @@ For at most m≤3 classes the enlarged union comprises at most three compact con
 
 ### Matching disk lower bound
 
-Put r₀=1/√α. For sufficiently large N take R=r₀√N−r₀²>0. Every triangle in a radius-R disk satisfies A+d≤αR²+2R=N−r₀²<N. Averaging the number of lattice sites in a translated disk gives a translate containing at least πR² sites. Its lattice sites are connected by axis steps: walk each coordinate toward the nearest lattice coordinate to the disk center, which never increases the distance. They have a single sign class. Since πr₀²=T₀, this gives f₁(N)≥T₀N−2πr₀³√N+πr₀⁴, the matching order for m=1,2,3. [Koizumi's lattice model](https://jkoizumi144.com/notes/erdos352.pdf)
+Put α_disk=3√3/4 and r₀=1/√α_disk. For sufficiently large N take R=r₀√N−r₀²>0. Every triangle in a radius-R disk satisfies A+d≤α_disk R²+2R=N−r₀²<N. Averaging the number of lattice sites in a translated disk gives a translate containing at least πR² sites. Its lattice sites are connected by axis steps: walk each coordinate toward the nearest lattice coordinate to the disk center, which never increases the distance. They have a single sign class. Since πr₀²=T₀, this gives f₁(N)≥T₀N−2πr₀³√N+πr₀⁴, the matching order for m=1,2,3. [Koizumi's lattice model](https://jkoizumi144.com/notes/erdos352.pdf)
 
 For fixed m≤3, choosing r=1/2 sharpens the displayed coefficient at the cost of an additive constant. Each parallel hull's area is at least its site count minus β=1−π/4, and the perturbed area changes by at most 3d/4+3√3/16. The same intersection of increasing and decreasing bounds gives
 ```
 fₘ(N) ≤ T₀(N−D_N/4+3√3/16) + m(1−π/4)  for N≥7.
 ```
-In particular the lower limit of (T₀N−fₘ(N))/√N is at least T₀r₀/4. No optimality claim is made for this numerical coefficient.
+In particular the lower limit of (T₀N−fₘ(N))/√N is at least T₀/(4√α), where α=√3/4 is the diameter-based coefficient. No optimality claim is made for this numerical coefficient.
